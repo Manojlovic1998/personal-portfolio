@@ -44,7 +44,7 @@ const isActive = (href: string) =>
         class="flex items-center gap-2.5 rounded-full pr-3 font-display text-[1.05rem] font-semibold tracking-tight text-fg"
       >
         <Icon icon="nlogo" size="2.25rem" className="rounded-full" />
-        <span class="hidden sm:inline">Nemanja Manojlovic</span>
+        <span class="sr-only sm:not-sr-only">Nemanja Manojlovic</span>
       </a>
 
       <ul class="hidden items-center gap-1 md:flex">
@@ -191,6 +191,11 @@ const isActive = (href: string) =>
 
   .site-header.is-hidden {
     transform: translateY(calc(-100% - 1rem));
+  }
+
+  /* Keyboard focus moving into the hidden bar brings it back. */
+  .site-header.is-hidden:focus-within {
+    transform: none;
   }
 
   /* Without JS the menu is simply shown under the bar. */
