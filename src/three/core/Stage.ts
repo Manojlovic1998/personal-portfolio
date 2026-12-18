@@ -13,6 +13,7 @@ import {
   WebGLRenderer,
   ZeroFactor,
 } from "three";
+import { isSoftwareRenderer } from "./gpu";
 import type { SceneFactory, SceneInstance } from "./types";
 
 type ViewState = "idle" | "loading" | "ready" | "error";
@@ -122,6 +123,11 @@ export class Stage {
     this.root = root;
     // Throws when WebGL is unavailable; see Stage.create.
     this.renderer = new WebGLRenderer({ antialias: true, alpha: true });
+    if (isSoftwareRenderer(this.renderer.getContext())) {
+      this.renderer.dispose();
+      this.renderer.forceContextLoss();
+      throw new Error("WebGL is rendered in software (no usable GPU).");
+    }
     this.renderer.autoClear = false;
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.setPixelRatio(this.pixelRatio);
@@ -150,10 +156,7 @@ export class Stage {
     try {
       return new Stage(root);
     } catch (error) {
-      console.warn(
-        "[stage] WebGL unavailable, showing posters instead.",
-        error,
-      );
+      console.warn("[stage] No usable WebGL, showing posters instead.", error);
       return null;
     }
   }

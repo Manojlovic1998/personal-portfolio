@@ -48,3 +48,28 @@ jobs:
           name: site-${{ github.sha }}
           path: dist
           retention-days: 14
+
+  # Lighthouse on the built site: mobile emulation, 3 runs per page, fails
+  # when a category drops below the budget in lighthouserc.cjs.
+  lighthouse:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Download built site
+        uses: actions/download-artifact@v7
+        with:
+          name: site-${{ github.sha }}
+          path: dist
+      - name: Run Lighthouse CI
+        run: npm run lighthouse
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-${{ github.sha }}
+          path: .lighthouseci/reports
+          retention-days: 14
