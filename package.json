@@ -14,6 +14,7 @@
     "prettier:check": "prettier . --check",
     "check": "astro check",
     "test": "playwright test",
+    "lighthouse": "npx -y @lhci/cli@0.18.0 autorun",
     "models:optimize": "./scripts/optimize-models.sh",
     "posters": "node scripts/capture-posters.mjs"
   },

@@ -111,3 +111,6 @@ models-src/build/
 # Playwright
 test-results/
 playwright-report/
+
+# Lighthouse CI reports
+.lighthouseci/

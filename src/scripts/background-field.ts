@@ -10,8 +10,11 @@
  * draw call, every dot's motion computed in the vertex shader.
  *
  * Reduced motion: drawn once, still, with no cursor or click reactions.
- * Paused while the tab is hidden. Without WebGL there is simply no field.
+ * Paused while the tab is hidden. Without WebGL, or with WebGL rendered in
+ * software (no usable GPU), there is simply no field.
  */
+
+import { isSoftwareRenderer } from "../three/core/gpu";
 
 const TONES = {
   violet: [0.56, 0.34, 1],
@@ -125,7 +128,8 @@ export const initBackgroundField = () => {
     premultipliedAlpha: true,
     powerPreference: "low-power",
   });
-  if (!gl) return;
+  // Without a GPU every frame would run on the CPU: skip the decoration.
+  if (!gl || isSoftwareRenderer(gl)) return;
 
   const program = gl.createProgram()!;
   try {
