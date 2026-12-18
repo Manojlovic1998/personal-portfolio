@@ -40,6 +40,8 @@
   /* Accents, used sparingly (glows, gradients, highlights). */
   --color-rose-glow: #ff6fae;
   --color-aqua-glow: #4fd8c8;
+  /* Rose dark enough for text on the light canvas (4.4:1). */
+  --color-rose-ink: #d42f7c;
 
   --font-sans:
     "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
@@ -179,7 +181,7 @@
     100deg,
     var(--color-brand-700) 10%,
     var(--color-brand-500) 50%,
-    var(--color-rose-glow) 95%
+    var(--color-rose-ink) 95%
   );
   background-clip: text;
   -webkit-background-clip: text;

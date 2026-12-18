@@ -107,3 +107,7 @@ dist
 .astro/
 # Intermediate model builds (scripts/optimize-models.sh)
 models-src/build/
+
+# Playwright
+test-results/
+playwright-report/

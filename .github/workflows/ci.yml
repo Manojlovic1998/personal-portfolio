@@ -1,6 +1,6 @@
 name: CI
 
-# Type-check and build every pull request and every update of `v2`. The built
+# Type-check, build and test every pull request and every update of `v2`. The built
 # site is uploaded as an artifact so it can be downloaded and previewed locally.
 on:
   push:
@@ -31,6 +31,17 @@ jobs:
         run: npm run check
       - name: Build
         run: npm run build
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
+      - name: Smoke and accessibility tests
+        run: npm test
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ github.sha }}
+          path: test-results
+          retention-days: 7
       - name: Upload built site
         uses: actions/upload-artifact@v7
         with:
