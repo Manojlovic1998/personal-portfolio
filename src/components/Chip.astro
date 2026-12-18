@@ -18,11 +18,11 @@ const { type, className } = Astro.props;
         "text-skin-inverted bg-chip-primary": type === "primary",
         "border border-chip-primary text-chip-inverted dark:text-skin-inverted dark:bg-chip-primary":
           type === "primary-outline",
-        "border border-chip-tertiary dark:border-chip-tertiary-dark/[70%] dark:bg-chip-tertiary-dark/[16%] text-chip-inverted dark:text-chip-tertiary-dark dark:backdrop-blur-sm":
+        "border border-chip-tertiary dark:border-chip-tertiary-dark/70 dark:bg-chip-tertiary-dark/16 text-chip-inverted dark:text-chip-tertiary-dark dark:backdrop-blur-xs":
           type === "tertiary",
       },
       className,
-    ])
+    ]),
   )}
 >
   <slot />

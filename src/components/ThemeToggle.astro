@@ -5,7 +5,7 @@ import Icon from "./Icon.astro";
 <theme-toggle class="animate delay-10">
   <button
     type="button"
-    class="rounded-full flex border border-navigation-muted dark:border-navigation-primary-dark/[18%] relative h-8 w-16 items-center"
+    class="rounded-full flex border border-navigation-muted dark:border-navigation-primary-dark/18 relative h-8 w-16 items-center"
   >
     <span class="sr-only">Dark theme</span>
     <div class="w-1/2 flex justify-center">
@@ -16,9 +16,7 @@ import Icon from "./Icon.astro";
         className="z-20"
       />
     </div>
-    <span
-      class="z-1 flex p-2 absolute rounded-full bg-toggle-btn-active h-full w-1/2 right-0 transition-transform delay-150 dark:-translate-x-full"
-    ></span>
+    <span class="z-1 flex p-2 absolute rounded-full bg-toggle-btn-active h-full w-1/2 right-0 transition-transform delay-150 dark:-translate-x-full"></span>
     <div class="w-1/2 flex justify-center">
       <Icon
         icon="sun"

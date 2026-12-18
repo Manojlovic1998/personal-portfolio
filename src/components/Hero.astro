@@ -19,17 +19,15 @@ const { tagline, title, className, text } = Astro.props;
   >
     {title}
   </h1>
-  {
-    tagline && (
-      <p
-        class:list={[
-          "text-skin-muted dark:text-skin-muted-dark text-2xl font-semibold max-w-[591px] text-center animate",
-          { "md:text-left": text !== "center" },
-        ]}
-      >
-        {tagline}
-      </p>
-    )
-  }
+  {tagline && (
+    <p
+      class:list={[
+        "text-skin-muted dark:text-skin-muted-dark text-2xl font-semibold max-w-[591px] text-center animate",
+        { "md:text-left": text !== "center" },
+      ]}
+    >
+      {tagline}
+    </p>
+  )}
   <slot />
 </div>

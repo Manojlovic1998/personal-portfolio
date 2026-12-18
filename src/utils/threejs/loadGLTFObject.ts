@@ -1,7 +1,7 @@
 import { type GLTF, GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import setupModel from "./setupModel";
-import type { Object3D, Object3DEventMap } from "three";
+import type { AnimationClip, Object3D, Object3DEventMap } from "three";
 
 type ObjectSource = { url?: string; path?: string };
 
@@ -19,19 +19,28 @@ type ModelData = Promise<
   | undefined
 >;
 
+// Loaders are created once and shared by every scene on the page.
+// The Draco decoder is self-hosted (copied from three/examples/jsm/libs/draco/gltf)
+// so models don't depend on a third-party CDN.
+let gltfLoader: GLTFLoader | undefined;
+
+const getLoader = () => {
+  if (!gltfLoader) {
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath(`${import.meta.env.BASE_URL}decoders/draco/`);
+    dracoLoader.setDecoderConfig({ type: "wasm" });
+
+    gltfLoader = new GLTFLoader();
+    gltfLoader.setDRACOLoader(dracoLoader);
+  }
+  return gltfLoader;
+};
+
 const loadGLTFObject = async (
   objectSource: ObjectSource[],
-  clipMap?: (animation: THREE.AnimationClip) => void,
+  clipMap?: (animation: AnimationClip) => void,
 ): ModelData => {
-  const dracoLoader = new DRACOLoader();
-  dracoLoader.setDecoderPath(
-    "https://www.gstatic.com/draco/versioned/decoders/1.5.6/",
-  );
-  await dracoLoader.preload();
-
-  const loader = new GLTFLoader();
-
-  loader.setDRACOLoader(dracoLoader);
+  const loader = getLoader();
 
   // Create array of promisss to load one or more objects
   const promises: Promise<GLTF>[] = [];
