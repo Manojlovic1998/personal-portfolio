@@ -5,6 +5,7 @@ description: |
   A visual configuration editor for Claude Code agents, skills, commands, rules and MCP servers.
 tags:
   - Electron
+  - Angular
   - Node.js
   - TypeScript
   - CSS
@@ -15,7 +16,27 @@ import AgentDock3DLogo from "../../components/AgentDock3DLogo.astro";
 
 <AgentDock3DLogo />
 
-AgentDock is a desktop app for configuring Claude Code visually. Agents, skills, commands, rules and MCP servers are all set up and edited in one place.
+AgentDock is a desktop app for configuring Claude Code visually. Agents, skills, commands, rules, MCP servers and `CLAUDE.md` appear as a graph you can inspect, rewire and edit, with validation and a diff of every pending change before anything is saved.
+
+## What it does
+
+- **Visual workspace:** a graph canvas with zoom, auto-layout, search and filters. Drag a skill onto an agent to attach it.
+- **Inspector and source view:** edit a resource through its fields or as the file it produces. Both stay in sync with the graph.
+- **Everything in one place:** create and edit agents, skills, commands, rules, MCP servers, hooks, settings, output styles and memory files.
+- **Validation and changes:** problems are listed as you work, and the Changes view shows a line diff of each file before you save or discard it.
+- **Copy to another project:** move agents, skills, commands, rules and MCP servers between projects.
+- **Command palette, undo and a guided product tour.**
+
+## Safe with your files
+
+AgentDock edits real configuration files, so saving is careful by design:
+
+- It writes only inside Claude Code's own configuration folders and files.
+- A file is patched, not regenerated: only the keys you changed are rewritten, so comments, unknown keys and line endings survive.
+- It refuses to overwrite a file that changed on disk since it was read. If any write fails, nothing is written and your edits stay pending.
+- Deleted resources go to the Recycle Bin or Trash.
+
+AgentDock is in public beta, with installers for Windows, macOS and Linux and built-in update checks.
 
 ## My role
 
@@ -24,9 +45,10 @@ I designed and built AgentDock on my own, and released it as open-source softwar
 ## Built with
 
 - **Electron** for the desktop app
-- **Node.js** for working with the configuration files
+- **Angular**, with Angular Aria and the Angular CDK for accessible, headless UI
+- **Node.js** for reading and writing the configuration files
 - **TypeScript** throughout
-- **CSS** for the interface
+- **Tailwind CSS** for the interface
 
 ## Links
 
