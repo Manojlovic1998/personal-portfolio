@@ -7,18 +7,14 @@ import MainHead from "../components/MainHead.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 
-interface Props {
-  title?: string | undefined;
-  description?: string | undefined;
-  image?: string | undefined;
-}
+import type { ComponentProps } from "astro/types";
 
-const { title, description, image } = Astro.props;
+type Props = ComponentProps<typeof MainHead>;
 ---
 
 <html lang="en">
   <head>
-    <MainHead title={title} description={description} image={image} />
+    <MainHead {...Astro.props} />
   </head>
   <body class="bg-canvas text-fg">
     <div
