@@ -2,7 +2,7 @@
 
 Integration branch: `v2` (release candidate for GitHub Pages; `main` stays the live site until launch)
 Base framework: **Astro** (kept)
-Status: **Phase 1 done** (stack upgrade, no visual changes). Next: Phase 2, the 3D engine.
+Status: **Phases 1–2 done** (stack upgrade; shared 3D engine). Next: Phase 3, design system and new UI.
 
 ### Branching
 
@@ -109,7 +109,7 @@ src/three/
   core/
     Stage.ts            single renderer, rAF loop, scissor views, DPR cap, visibility pause
     View.ts             binds a DOM placeholder to a scene + camera
-    Assets.ts           cached GLTF/KTX2/Meshopt loaders (decoders self-hosted in /public/decoders)
+    Assets.ts           cached GLTF loader with Draco + Meshopt (decoders bundled by Vite)
     Input.ts            unified pointer (mouse+touch), normalized per view, raycaster + BVH
     Quality.ts          tiering from GPU/DPR/FPS probe; reduced-motion; no-WebGL detection
     Tween.ts            damped springs (critically-damped lerp) for smooth bone/camera motion
@@ -239,6 +239,13 @@ Content collections move to the Astro 5+ **Content Layer API** (`src/content.con
 2. Port the three existing scenes onto it with their current behaviour (fixing bugs 1–6 above).
 3. Optimize models with gltf-transform; generate poster images for fallbacks.
 4. **Checkpoint:** same visuals, one WebGL context, paused off-screen, much lighter.
+
+**Phase 2 notes (as built):**
+
+- Core is `Stage.ts`, `assets.ts`, `math.ts` (damping) and `types.ts`; pointer raycasting (`Input`, `three-mesh-bvh`) moves to Phase 4, where clicks on models first need it.
+- Reduced motion keeps the live 3D but still (no auto-rotate, no idle animation, no fades) instead of a "Play 3D" toggle; posters are used only without WebGL.
+- Model textures use WebP rather than KTX2: much simpler, and the models are already 1.0 MB in total (was 2.3 MB).
+- Mouse-wheel zoom and panning on the product models are off: zoom hijacked page scrolling.
 
 ### Phase 3: Design system + new UI
 
