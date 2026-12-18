@@ -2,7 +2,7 @@
 
 Integration branch: `v2` (release candidate for GitHub Pages; `main` stays the live site until launch)
 Base framework: **Astro** (kept)
-Status: **Phases 1–3 done** (stack upgrade; shared 3D engine; design system and every page restyled). **Phase 4 in progress**: avatar clips and reactions are in; scroll choreography, theme lighting and the project-model interactions are next.
+Status: **Phases 1–3 done** (stack upgrade; shared 3D engine; design system and every page restyled). **Phase 4 core done**: avatar clips, reactions and scroll choreography, theme-aware 3D lighting, project-model interactions and the interactive background. Open: NorthWhistle screen cycling (needs app screenshots), card-to-page 3D transition and the stretch items; then Phase 5.
 
 ### Branching
 
