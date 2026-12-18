@@ -1,0 +1,45 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  id?: string;
+  align?: "start" | "center";
+}
+
+const { eyebrow, title, description, id, align = "start" } = Astro.props;
+---
+
+<header
+  class:list={[
+    "flex flex-col gap-6 md:flex-row md:items-end md:justify-between",
+    {
+      "items-center text-center md:flex-col md:items-center":
+        align === "center",
+    },
+  ]}
+>
+  <div class:list={["max-w-2xl", { "mx-auto": align === "center" }]}>
+    <p
+      class="mb-4 inline-flex items-center gap-2 text-sm font-medium tracking-wide text-accent uppercase"
+      data-reveal
+    >
+      <span class="h-px w-6 bg-current" aria-hidden="true"></span>
+      {eyebrow}
+    </p>
+    <h2
+      id={id}
+      class="font-display text-display-2 font-semibold text-fg"
+      data-reveal
+      data-reveal-delay="0.05"
+    >
+      {title}
+    </h2>
+    {description && (
+      <p class="mt-5 text-lg text-fg-muted" data-reveal data-reveal-delay="0.1">
+        {description}
+      </p>
+    )}
+  </div>
+  <slot />
+</header>

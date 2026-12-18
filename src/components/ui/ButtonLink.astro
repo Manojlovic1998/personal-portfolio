@@ -1,0 +1,38 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {
+  href: string;
+  variant?: "primary" | "secondary" | "ghost";
+  size?: "md" | "lg";
+  /** Leans toward the pointer (see src/scripts/motion.ts). */
+  magnetic?: boolean;
+}
+
+const {
+  variant = "primary",
+  size = "md",
+  magnetic = false,
+  class: className,
+  ...attrs
+} = Astro.props;
+---
+
+<a
+  class:list={[
+    "group inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-300",
+    size === "lg" ? "h-13 px-7 text-base" : "h-11 px-5 text-sm",
+    {
+      "bg-accent-solid text-on-accent shadow-glow hover:bg-accent-solid-hover":
+        variant === "primary",
+      "border border-line-strong bg-surface/60 text-fg backdrop-blur hover:border-accent hover:text-accent":
+        variant === "secondary",
+      "text-fg-muted hover:text-accent": variant === "ghost",
+    },
+    className,
+  ]}
+  data-magnetic={magnetic ? "" : undefined}
+  {...attrs}
+>
+  <slot />
+</a>

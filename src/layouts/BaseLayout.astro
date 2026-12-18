@@ -20,118 +20,55 @@ const { title, description, image } = Astro.props;
   <head>
     <MainHead title={title} description={description} image={image} />
   </head>
-  <body class="dark:bg-page-dark bg-page-light-[8%]">
+  <body class="bg-canvas text-fg">
     <div
+      id="top"
       data-stage-root
-      class="flex flex-col items-center bg-page-light/[8%] backgrounds relative overflow-y-clip overflow-x-clip"
+      class="page-root relative isolate flex min-h-screen flex-col items-center overflow-x-clip"
     >
+      <div class="page-glow" aria-hidden="true"></div>
       <Nav />
+      <!-- Room for the fixed navigation bar. -->
+      <div class="h-20 shrink-0 md:h-28" aria-hidden="true"></div>
       <slot />
       <Footer />
     </div>
 
     <script>
-      // Add “loaded” class once the document has completely loaded.
-      addEventListener("load", () =>
-        document.documentElement.classList.add("loaded"),
-      );
+      import { initMotion } from "../scripts/motion";
+
+      initMotion();
     </script>
 
     <style>
-      /* Mobile Light Theme Post Load. */
-      :root {
-        --_placeholder-bg: linear-gradient(transparent, transparent);
-        --bg-image-main: url("/assets/backgrounds/bg-nav-mobile.webp");
-        --bg-image-subtle-1: var(--_placeholder-bg);
-        --bg-image-subtle-2: var(--_placeholder-bg);
-        --bg-image-subtle-3: var(--_placeholder-bg);
-        --bg-image-footer: var(--_placeholder-bg);
-        --bg-blend-mode: darken;
-        --bg-image-aspect-ratio: 2.25;
-        --bg-scale: 1;
-        --bg-aspect-ratio: calc(var(--bg-image-aspect-ratio) / var(--bg-scale));
-        --bg-gradient-size: calc(var(--bg-scale) * 100%);
-      }
-
-      :root.dark {
-        --bg-image-main: url("/assets/backgrounds/bg-nav-mobile-dark.webp");
-        --bg-blend-mode: lighten;
-      }
-
-      /* These backgrounds are displayed below the fold, so we lazy load them
-      			   once the `.loaded` class has been set.  */
-      :root.loaded {
-        --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-mobile.webp");
-        --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2.webp");
-        --bg-image-subtle-3: url("/assets/backgrounds/bg-subtle-3.webp");
-        --bg-image-footer: url("/assets/backgrounds/bg-footer-mobile.webp");
-      }
-      /* Mobile Dark Theme Post Load */
-      :root.loaded.dark {
-        --bg-image-footer: url("/assets/backgrounds/bg-footer-mobile-dark.webp");
-      }
-
-      .backgrounds {
-        min-height: 100%;
-        isolation: isolate;
+      /* Soft brand-coloured light at the top of every page. */
+      .page-glow {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 70rem;
+        z-index: -1;
+        pointer-events: none;
         background:
-          /*header1*/
-          var(--bg-image-main) top center/var(--bg-gradient-size) no-repeat,
-          /* footer */ var(--bg-image-footer) center 95% no-repeat;
-      }
-
-      .dark div.backgrounds {
-        background-position:
-          top center/var(--bg-gradient-size),
-          left no-repeat;
-      }
-
-      /* Desktop */
-      @media (min-width: 768px) {
-        :root {
-          --bg-scale: 1;
-          --bg-image-main: url("/assets/backgrounds/bg-nav.webp");
-        }
-        /* Dark Theme */
-        :root.dark {
-          --bg-image-main: url("/assets/backgrounds/bg-nav-dark.webp");
-        }
-
-        /* Light Theme */
-        :root.loaded {
-          --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1.webp");
-          --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2.webp");
-          --bg-image-subtle-3: url("/assets/backgrounds/bg-subtle-3.webp");
-          --bg-image-footer: url("/assets/backgrounds/bg-footer.webp");
-        }
-
-        /* Dark Theme Post Load */
-        :root.loaded.dark {
-          --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-dark.webp");
-          --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2-dark.webp");
-          --bg-image-subtle-3: url("/assets/backgrounds/bg-subtle-3-dark.webp");
-          --bg-image-footer: url("/assets/backgrounds/bg-footer-dark.webp");
-        }
-
-        .backgrounds {
-          background-position:
-            center top,
-            center bottom;
-        }
-
-        .dark div.backgrounds {
-          background-position:
-            -300px 0%,
-            center bottom;
-        }
+          radial-gradient(
+            48rem 34rem at 88% -6rem,
+            var(--ds-glow-violet),
+            transparent 70%
+          ),
+          radial-gradient(
+            40rem 28rem at 8% -4rem,
+            var(--ds-glow-rose),
+            transparent 70%
+          ),
+          radial-gradient(
+            36rem 26rem at 55% 18rem,
+            var(--ds-glow-aqua),
+            transparent 70%
+          );
       }
 
       @media (forced-colors: active) {
-        /* Deactivate custom backgrounds for high contrast users. */
-        .backgrounds {
-          background: none;
-          background-blend-mode: none;
-          --bg-gradient-size: none;
+        .page-glow {
+          display: none;
         }
       }
     </style>

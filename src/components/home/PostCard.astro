@@ -1,0 +1,42 @@
+---
+interface Props {
+  title: string;
+  brief: string;
+  slug: string;
+  publishedAt: string;
+  coverImage?: { url: string } | null;
+}
+
+const { title, brief, slug, publishedAt, coverImage } = Astro.props;
+const date = new Date(publishedAt);
+---
+
+<a
+  href={`https://blog.nemanjamanojlovic.com/${slug}`}
+  class="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface/70 shadow-soft backdrop-blur transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-line-strong hover:shadow-lift"
+>
+  <div class="aspect-[1.9/1] overflow-hidden bg-accent-soft">
+    {coverImage?.url && (
+      <img
+        src={coverImage.url}
+        alt=""
+        class="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+        loading="lazy"
+        decoding="async"
+      />
+    )}
+  </div>
+  <div class="flex grow flex-col gap-3 p-6">
+    <time datetime={date.toISOString()} class="text-sm text-fg-subtle">
+      {new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(date)}
+    </time>
+    <h3 class="font-display text-xl font-semibold text-fg transition-colors group-hover:text-accent">
+      {title}
+    </h3>
+    <p class="line-clamp-3 text-fg-muted">{brief}</p>
+  </div>
+</a>

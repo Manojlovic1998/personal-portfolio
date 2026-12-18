@@ -2,29 +2,19 @@
 import Icon from "./Icon.astro";
 ---
 
-<theme-toggle class="animate delay-10">
+<theme-toggle>
   <button
     type="button"
-    class="rounded-full flex border border-navigation-muted dark:border-navigation-primary-dark/18 relative h-8 w-16 items-center"
+    class="relative flex size-10 items-center justify-center overflow-hidden rounded-full text-fg-muted transition-colors duration-200 hover:bg-surface-muted hover:text-accent"
+    aria-pressed="false"
   >
     <span class="sr-only">Dark theme</span>
-    <div class="w-1/2 flex justify-center">
-      <Icon
-        icon="moon-stars"
-        size="1rem"
-        color="stroke-nav-icon-primary dark:stroke-nav-icon-primary-dark transition-colors delay-150"
-        className="z-20"
-      />
-    </div>
-    <span class="z-1 flex p-2 absolute rounded-full bg-toggle-btn-active h-full w-1/2 right-0 transition-transform delay-150 dark:-translate-x-full"></span>
-    <div class="w-1/2 flex justify-center">
-      <Icon
-        icon="sun"
-        size="1rem"
-        color="stroke-nav-icon-inverted dark:stroke-nav-icon-muted-dark transition-colors delay-150"
-        className="z-20"
-      />
-    </div>
+    <span class="theme-icon theme-icon-sun">
+      <Icon icon="sun" size="1.25rem" color="stroke-current" />
+    </span>
+    <span class="theme-icon theme-icon-moon">
+      <Icon icon="moon-stars" size="1.25rem" color="stroke-current" />
+    </span>
   </button>
 </theme-toggle>
 
@@ -32,26 +22,55 @@ import Icon from "./Icon.astro";
   class ThemeToggle extends HTMLElement {
     constructor() {
       super();
-
       const button = this.querySelector("button")!;
 
-      /** Set the theme to dark/light mode. */
       const setTheme = (dark: boolean) => {
-        document.documentElement.classList[dark ? "add" : "remove"]("dark");
+        document.documentElement.classList.toggle("dark", dark);
         button.setAttribute("aria-pressed", String(dark));
       };
 
-      // Toggle the theme when a user clicks the button.
-      button.addEventListener("click", () => setTheme(!this.isDark()));
+      button.addEventListener("click", () => {
+        const dark = !document.documentElement.classList.contains("dark");
+        setTheme(dark);
+        // Remember an explicit choice; until then the OS setting is followed.
+        localStorage.setItem("theme", dark ? "dark" : "light");
+      });
 
-      // Initialize button state to reflect current theme.
-      setTheme(this.isDark());
-    }
-
-    isDark() {
-      return document.documentElement.classList.contains("dark");
+      setTheme(document.documentElement.classList.contains("dark"));
     }
   }
 
   customElements.define("theme-toggle", ThemeToggle);
 </script>
+
+<style>
+  .theme-icon {
+    position: absolute;
+    display: flex;
+    transition:
+      transform 0.5s var(--ease-out-expo),
+      opacity 0.3s;
+  }
+
+  /* Light theme shows the moon (switch to dark); dark theme shows the sun. */
+  .theme-icon-sun {
+    opacity: 0;
+    transform: translateY(120%) rotate(90deg);
+  }
+
+  :global(.dark) .theme-icon-sun {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(.dark) .theme-icon-moon {
+    opacity: 0;
+    transform: translateY(-120%) rotate(-90deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .theme-icon {
+      transition: none;
+    }
+  }
+</style>

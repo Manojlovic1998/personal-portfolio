@@ -1,0 +1,63 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Icon from "../Icon.astro";
+
+interface Props {
+  project: CollectionEntry<"work">;
+}
+
+const { data, id } = Astro.props.project;
+const base = import.meta.env.BASE_URL;
+// Titles may start with an emoji (e.g. "🎨 Jelly…"): keep it out of the heading.
+const title = data.title.replace(/^\p{Extended_Pictographic}\s*/u, "");
+---
+
+<a
+  href={`${base}work/${id}`}
+  class="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface/70 shadow-soft backdrop-blur transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-line-strong hover:shadow-lift"
+>
+  <div class="work-panel relative flex aspect-[16/9] items-center justify-center overflow-hidden">
+    {data.img_preview && (
+      <img
+        src={`${base}${data.img_preview}`}
+        alt={data.img_alt || ""}
+        class="relative max-h-[42%] max-w-[60%] object-contain transition-transform duration-700 ease-(--ease-out-expo) group-hover:scale-105"
+        loading="lazy"
+        decoding="async"
+      />
+    )}
+  </div>
+  <div class="flex grow flex-col gap-3 p-6 md:p-7">
+    <div class="flex items-center justify-between gap-4 text-sm text-fg-subtle">
+      <span>{data.publishDate.getFullYear()}</span>
+      <span
+        class="flex size-9 items-center justify-center rounded-full border border-line text-fg transition-[background-color,border-color,color,transform] duration-500 group-hover:-rotate-45 group-hover:border-accent-solid group-hover:bg-accent-solid group-hover:text-on-accent"
+        aria-hidden="true"
+      >
+        <Icon icon="arrow-right" size="1rem" color="stroke-current" />
+      </span>
+    </div>
+    <h3 class="font-display text-2xl font-semibold text-fg">{title}</h3>
+    <p class="text-fg-muted">{data.description}</p>
+    <ul class="mt-auto flex flex-wrap gap-2 pt-3">
+      {data.tags.map((tag) => (
+        <li class="rounded-full bg-surface-muted px-3 py-1 text-xs font-medium text-fg-muted">
+          {tag}
+        </li>
+      ))}
+    </ul>
+  </div>
+</a>
+
+<style>
+  /* Logos are drawn for a light backdrop, so the panel stays light in both themes. */
+  .work-panel {
+    background:
+      radial-gradient(
+        60% 80% at 30% 20%,
+        rgb(255 255 255 / 0.9),
+        transparent 70%
+      ),
+      radial-gradient(70% 90% at 80% 90%, #e2d4ff, transparent 70%), #f1ebff;
+  }
+</style>

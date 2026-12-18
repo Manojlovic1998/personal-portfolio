@@ -1,0 +1,221 @@
+/*
+  Portfolio v2 design system.
+
+  Palette: the original brand violets (#5500FF, #7028FF, #3F00BC, #B48FFF,
+  #CAB0FF, #E2D4FF) kept as fixed points of a full 50–950 scale, plus
+  violet-tinted neutrals ("ink") and the rose / aqua of the old background
+  glows as accents. Components use the semantic tokens below (canvas,
+  surface, fg, accent…), which switch between light and dark themes.
+
+  The legacy tokens in global.css stay until every page is migrated.
+*/
+
+@theme {
+  /* Brand violet. 700 is the signature #5500FF. */
+  --color-brand-50: #f6f1ff;
+  --color-brand-100: #ece2ff;
+  --color-brand-200: #e2d4ff;
+  --color-brand-300: #cab0ff;
+  --color-brand-400: #b48fff;
+  --color-brand-500: #8f57ff;
+  --color-brand-600: #7028ff;
+  --color-brand-700: #5500ff;
+  --color-brand-800: #3f00bc;
+  --color-brand-900: #2a0080;
+  --color-brand-950: #170047;
+
+  /* Violet-tinted neutrals. */
+  --color-ink-50: #faf9fc;
+  --color-ink-100: #f3f1f8;
+  --color-ink-200: #e7e4ef;
+  --color-ink-300: #d1cddc;
+  --color-ink-400: #a7a2b6;
+  --color-ink-500: #7b768c;
+  --color-ink-600: #5a5569;
+  --color-ink-700: #3e3a4c;
+  --color-ink-800: #262433;
+  --color-ink-900: #17151f;
+  --color-ink-950: #0c0b12;
+
+  /* Accents, used sparingly (glows, gradients, highlights). */
+  --color-rose-glow: #ff6fae;
+  --color-aqua-glow: #4fd8c8;
+
+  --font-sans:
+    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display:
+    "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui,
+    sans-serif;
+
+  /* Fluid display sizes. */
+  --text-display-1: clamp(2.75rem, 1.6rem + 4.6vw, 5.75rem);
+  --text-display-1--line-height: 1;
+  --text-display-1--letter-spacing: -0.035em;
+  --text-display-2: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem);
+  --text-display-2--line-height: 1.05;
+  --text-display-2--letter-spacing: -0.03em;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Semantic tokens resolved at runtime, so they follow the theme. */
+@theme inline {
+  --color-canvas: var(--ds-canvas);
+  --color-surface: var(--ds-surface);
+  --color-surface-muted: var(--ds-surface-muted);
+  --color-line: var(--ds-line);
+  --color-line-strong: var(--ds-line-strong);
+  --color-fg: var(--ds-fg);
+  --color-fg-muted: var(--ds-fg-muted);
+  --color-fg-subtle: var(--ds-fg-subtle);
+  --color-accent: var(--ds-accent);
+  --color-accent-hover: var(--ds-accent-hover);
+  --color-accent-solid: var(--ds-accent-solid);
+  --color-accent-solid-hover: var(--ds-accent-solid-hover);
+  --color-accent-soft: var(--ds-accent-soft);
+  --color-on-accent: var(--ds-on-accent);
+
+  --shadow-soft: var(--ds-shadow-soft);
+  --shadow-lift: var(--ds-shadow-lift);
+  --shadow-glow: var(--ds-shadow-glow);
+}
+
+:root {
+  color-scheme: light;
+  --ds-canvas: var(--color-ink-50);
+  --ds-surface: #ffffff;
+  --ds-surface-muted: var(--color-ink-100);
+  --ds-line: var(--color-ink-200);
+  --ds-line-strong: var(--color-ink-300);
+  --ds-fg: var(--color-ink-900);
+  --ds-fg-muted: var(--color-ink-600);
+  --ds-fg-subtle: #6f6a81;
+  --ds-accent: var(--color-brand-700);
+  --ds-accent-hover: var(--color-brand-800);
+  --ds-accent-solid: var(--color-brand-700);
+  --ds-accent-solid-hover: var(--color-brand-800);
+  --ds-accent-soft: var(--color-brand-100);
+  --ds-on-accent: #ffffff;
+
+  --ds-glow-violet: rgb(112 40 255 / 0.16);
+  --ds-glow-rose: rgb(255 111 174 / 0.14);
+  --ds-glow-aqua: rgb(79 216 200 / 0.14);
+
+  --ds-shadow-soft:
+    0 1px 2px rgb(23 21 31 / 0.04), 0 8px 24px -12px rgb(23 21 31 / 0.12);
+  --ds-shadow-lift:
+    0 2px 4px rgb(23 21 31 / 0.04), 0 24px 48px -20px rgb(63 0 188 / 0.25);
+  --ds-shadow-glow: 0 12px 40px -12px rgb(85 0 255 / 0.55);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --ds-canvas: var(--color-ink-950);
+  --ds-surface: #14121c;
+  --ds-surface-muted: #1c1a27;
+  --ds-line: #2a2638;
+  --ds-line-strong: #3a3550;
+  --ds-fg: #f6f4fb;
+  --ds-fg-muted: #c4bfd3;
+  --ds-fg-subtle: #938da7;
+  --ds-accent: var(--color-brand-400);
+  --ds-accent-hover: var(--color-brand-300);
+  --ds-accent-solid: var(--color-brand-600);
+  --ds-accent-solid-hover: var(--color-brand-500);
+  --ds-accent-soft: rgb(180 143 255 / 0.12);
+  --ds-on-accent: #ffffff;
+
+  --ds-glow-violet: rgb(112 40 255 / 0.28);
+  --ds-glow-rose: rgb(255 111 174 / 0.12);
+  --ds-glow-aqua: rgb(79 216 200 / 0.1);
+
+  --ds-shadow-soft: 0 1px 0 rgb(255 255 255 / 0.03) inset;
+  --ds-shadow-lift:
+    0 1px 0 rgb(255 255 255 / 0.05) inset, 0 24px 48px -20px rgb(0 0 0 / 0.6);
+  --ds-shadow-glow: 0 12px 40px -12px rgb(112 40 255 / 0.7);
+}
+
+@layer base {
+  html {
+    background-color: var(--ds-canvas);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--ds-fg);
+    background-color: var(--ds-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-brand-700);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ds-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-brand-700) 10%,
+    var(--color-brand-500) 50%,
+    var(--color-rose-glow) 95%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  :root.dark & {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-brand-300) 10%,
+      var(--color-brand-400) 45%,
+      var(--color-rose-glow) 95%
+    );
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/*
+  Scroll-reveal hooks used by src/scripts/motion.ts. Elements start hidden
+  only when JS runs (`.js` is set in <head>) and motion is allowed; if the
+  motion script hasn't started after a few seconds, `.motion-fallback`
+  shows everything.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.motion-fallback) [data-reveal],
+  .js:not(.motion-fallback) [data-reveal-group] > *,
+  .js:not(.motion-fallback) [data-hero-item] {
+    opacity: 0;
+  }
+}
