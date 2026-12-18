@@ -1,3 +1,5 @@
+import type * as THREE from "three";
+
 const setSize = (
   container: HTMLElement,
   camera: THREE.PerspectiveCamera,

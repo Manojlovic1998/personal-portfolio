@@ -1,6 +1,145 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --text-color-skin-base: var(--color-text-base);
+  --text-color-skin-muted: var(--color-text-muted);
+  --text-color-skin-inverted: rgb(var(--color-text-inverted));
+  --text-color-skin-base-dark: rgb(var(--color-text-base-dark));
+  --text-color-skin-muted-dark: rgb(var(--color-text-muted-dark));
+
+  --text-color-link-primary: rgb(var(--color-link-text-primary));
+  --text-color-link-primary-hover: rgb(var(--color-link-text-primary-hover));
+
+  --text-color-chip-inverted: rgb(var(--color-text-chip-inverted));
+  --text-color-chip-tertiary-dark: rgb(var(--color-text-chip-tertiary-dark));
+
+  --background-color-chip-primary: rgb(var(--color-fill-chip-primary));
+  --background-color-chip-tertiary-dark: rgb(
+    var(--color-fill-chip-tertiary-dark)
+  );
+
+  --background-color-navigation-primary: rgb(
+    var(--color-fill-navigation-primary)
+  );
+  --background-color-navigation-primary-dark: rgb(
+    var(--color-fill-navigation-primary-dark)
+  );
+
+  --background-color-nav-link-active: rgb(var(--color-fill-nav-link-active));
+
+  --background-color-toggle-btn-active: rgb(
+    var(--color-fill-toggle-btn-active)
+  );
+
+  --background-color-button-primary: rgb(var(--color-fill-btn-primary));
+  --background-color-button-primary-hover: rgb(
+    var(--color-fill-btn-primary-hover)
+  );
+
+  --background-color-input-primary: rgb(var(--color-fill-input));
+  --background-color-input-primary-dark: rgb(
+    var(--color-border-fill-input-dark)
+  );
+
+  --background-color-page-lignt: rgb(var(--color-fill-page-light));
+  --background-color-page-dark: rgb(var(--color-fill-page-dark));
+
+  --background-color-modal-primary: rgb(var(--color-fill-modal-primary));
+  --background-color-modal-primary-dark: rgb(
+    var(--color-fill-modal-primary-dark)
+  );
+
+  --background-color-card-primary: rgb(var(--color-fill-card-primary));
+  --background-color-card-primary-dark: rgb(
+    var(--color-fill-card-primary-dark)
+  );
+
+  --border-color-navigation-primary: rgb(
+    var(--color-border-fill-navigation-primary)
+  );
+  --border-color-navigation-muted: rgb(
+    var(--color-border-fill-navigation-muted)
+  );
+  --border-color-navigation-primary-dark: rgb(
+    var(--color-border-fill-navigation-primary-dark)
+  );
+
+  --border-color-footer-primary: rgb(var(--color-border-fill-footer));
+  --border-color-footer-primary-dark: rgb(var(--color-border-fill-footer-dark));
+
+  --border-color-hero-primary: rgb(var(--color-border-fill-hero));
+  --border-color-hero-primary-dark: rgb(var(--color-border-fill-hero-dark));
+
+  --border-color-input-primary: rgb(var(--color-border-fill-input));
+  --border-color-input-primary-dark: rgb(var(--color-border-fill-input-dark));
+
+  --border-color-card-primary: rgb(var(--color-border-fill-card-primary));
+  --border-color-card-primary-dark: rgb(
+    var(--color-border-fill-card-primary-dark)
+  );
+
+  --border-color-chip-primary: rgb(var(--color-border-fill-chip-primary));
+  --border-color-chip-tertiary: rgb(var(--color-border-fill-chip-tertiary));
+  --border-color-chip-tertiary-dark: rgb(
+    var(--color-border-fill-chip-tertiary-dark)
+  );
+
+  --shadow-navigation: var(--shadow-navigation-primary);
+  --shadow-input: var(--shadow-input-field);
+  --shadow-card-primary: var(--shadow-card-primary);
+
+  --stroke-nav-icon-primary: rgb(var(--color-stroke-nav-icon-primary));
+  --stroke-nav-icon-primary-dark: rgb(
+    var(--color-stroke-nav-icon-primary-dark)
+  );
+  --stroke-nav-icon-muted: rgb(var(--color-stroke-nav-icon-muted));
+  --stroke-nav-icon-muted-dark: rgb(var(--color-stroke-nav-icon-muted-dark));
+  --stroke-nav-icon-inverted: rgb(var(--color-stroke-nav-icon-inverted));
+  --stroke-nav-icon-hover: rgb(var(--color-stroke-nav-icon-hover));
+
+  --stroke-icon-primary: rgb(var(--color-stroke-icon-primary));
+  --stroke-icon-primary-dark: rgb(var(--color-stroke-icon-primary-dark));
+  --stroke-icon-inverted: rgb(var(--color-stroke-icon-inverted));
+
+  --fill-nav-icon-primary: rgb(var(--color-fill-nav-icon-primary));
+  --fill-nav-icon-primary-dark: rgb(var(--color-fill-nav-icon-primary-dark));
+  --fill-nav-icon-muted: rgb(var(--color-fill-nav-icon-muted));
+  --fill-nav-icon-muted-dark: rgb(var(--color-fill-nav-icon-muted-dark));
+
+  --fill-icon-primary: rgb(var(--color-fill-icon-primary));
+  --fill-icon-primary-dark: rgb(var(--color-fill-icon-primary-dark));
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Tailwind v3 defaults that changed in v4: placeholder color and pointer cursor on buttons. */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 @layer base {
   /* Global variables  */

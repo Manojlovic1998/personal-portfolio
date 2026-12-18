@@ -37,10 +37,8 @@ const { id, className, ariaLabel, icon, type } = Astro.props;
     ),
   )}
 >
-  {
-    icon && (
-      <Icon icon={icon.name} color={icon.color} className={icon.className} />
-    )
-  }
+  {icon && (
+    <Icon icon={icon.name} color={icon.color} className={icon.className} />
+  )}
   <slot />
 </button>
