@@ -19,7 +19,7 @@ export const createProductScene = async (
   const { scene, camera, element, reducedMotion } = ctx;
 
   camera.position.set(...options.camera);
-  addLights(scene, options.lights?.ambient, options.lights?.main);
+  addLights(ctx, options.lights);
 
   const gltf = await loadGLTF(modelUrl(options.model));
   const model = gltf.scene.children[0];
