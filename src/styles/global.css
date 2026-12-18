@@ -1,4 +1,7 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
 @import "tailwindcss";
+@import "./design-system.css";
 
 @custom-variant dark (&:is(.dark *));
 

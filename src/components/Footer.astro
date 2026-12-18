@@ -1,57 +1,159 @@
 ---
-import ContactCTA from "./ContactCTA.astro";
+import Icon from "./Icon.astro";
 import Newsletter from "./Newsletter.astro";
+import ButtonLink from "./ui/ButtonLink.astro";
+
+const base = import.meta.env.BASE_URL;
 const currentYear = new Date().getFullYear();
 
-/** Main menu items */
-const textLinks: { label: string; href: string }[] = [
-  { label: "Home", href: `${import.meta.env.BASE_URL}` },
-  { label: "Work", href: `${import.meta.env.BASE_URL}work/` },
-  { label: "About", href: `${import.meta.env.BASE_URL}about/` },
+const navigate = [
+  { label: "Home", href: base },
+  { label: "Work", href: `${base}work/` },
+  { label: "About", href: `${base}about/` },
+];
+
+const elsewhere = [
+  { label: "GitHub", href: "https://github.com/Manojlovic1998" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/nemanja-manojlovic/",
+  },
+  { label: "Blog", href: "https://blog.nemanjamanojlovic.com/" },
+  { label: "CodePen", href: "https://codepen.io/nemanja-manojlovic" },
+  { label: "Dribbble", href: "https://dribbble.com/Manojlovic1998" },
 ];
 ---
 
-<footer class="container flex flex-col md:block gap-11">
-  <div class="pt-11 md:py-10 max-w-[1290px] flex flex-col md:flex-row md:justify-between mx-auto border-t border-footer-primary/70 dark:border-footer-primary-dark/16 gap-11">
-    <ContactCTA className="" />
-    <div>
-      <h2 class="text-skin-base dark:text-skin-base-dark font-semibold text-2xl text-center md:text-start animate">
-        General
+<footer class="relative mt-28 w-full md:mt-40">
+  <div class="container-page">
+    <section
+      aria-labelledby="contact-title"
+      class="relative isolate overflow-hidden rounded-[2rem] border border-line bg-surface px-6 py-14 shadow-lift md:px-14 md:py-20"
+      data-reveal
+    >
+      <div class="contact-glow" aria-hidden="true"></div>
+      <p class="mb-4 inline-flex items-center gap-2 text-sm font-medium tracking-wide text-accent uppercase">
+        <span class="h-px w-6 bg-current" aria-hidden="true"></span>
+        Contact
+      </p>
+      <h2
+        id="contact-title"
+        class="max-w-3xl font-display text-display-2 font-semibold text-fg"
+      >
+        Interested in working <span class="text-gradient">together?</span>
       </h2>
-      <ul class="text-center md:text-start mt-8 md:mt-0">
-        {textLinks.map(({ label, href }) => (
-          <li class="mt-4 animate">
-            <a
-              href={href}
-              class="text-skin-muted dark:text-skin-muted-dark font-semibold hover:text-link-primary-hover dark:hover:text-link-primary-hover transition-colors duration-200 ease-in-out"
-            >
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <p class="mt-5 max-w-xl text-lg text-fg-muted">
+        Drop me a line about a project, a role or an idea. I'll get back to you.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <ButtonLink
+          href="mailto:contact@nemanjamanojlovic.com"
+          size="lg"
+          magnetic
+        >
+          <Icon icon="paper-plane-tilt" size="1.2em" color="stroke-current" />
+          Get in touch
+        </ButtonLink>
+        <ButtonLink
+          href={`${base}assets/pdf/Nemanja Manojlovic CV.pdf`}
+          variant="secondary"
+          size="lg"
+          target="_blank"
+        >
+          Download CV
+        </ButtonLink>
+      </div>
+    </section>
+
+    <div class="grid gap-12 py-16 md:grid-cols-12" data-reveal-group>
+      <div class="md:col-span-4">
+        <a
+          href={base}
+          class="inline-flex items-center gap-2.5 font-display text-lg font-semibold text-fg"
+        >
+          <Icon icon="nlogo" size="2.25rem" className="rounded-full" />
+          Nemanja Manojlovic
+        </a>
+        <p class="mt-4 max-w-xs text-fg-muted">
+          Software engineer and writer based in Stockholm, Sweden.
+        </p>
+      </div>
+
+      <nav aria-label="Footer" class="md:col-span-2">
+        <h2 class="text-sm font-semibold text-fg">Navigate</h2>
+        <ul class="mt-4 space-y-3">
+          {navigate.map(({ label, href }) => (
+            <li>
+              <a
+                href={href}
+                class="text-fg-muted transition-colors hover:text-accent"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="md:col-span-2">
+        <h2 class="text-sm font-semibold text-fg">Elsewhere</h2>
+        <ul class="mt-4 space-y-3">
+          {elsewhere.map(({ label, href }) => (
+            <li>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener"
+                class="text-fg-muted transition-colors hover:text-accent"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <Newsletter class="md:col-span-4" />
     </div>
-    <Newsletter />
-  </div>
-  <div class="flex flex-col md:flex-row md:justify-between px-6 text-center font-semibold text-skin-muted dark:text-skin-muted-dark gap-4 py-11 border-t border-footer-primary/70 dark:border-footer-primary-dark/16 max-w-[1290px] mx-auto">
-    <p class="animate">
-      Designed & Developed in Sweden &copy; {currentYear} Nemanja Manojlovic
-    </p>
-    <p class="flex justify-center gap-4">
-      <a
-        href="https://github.com/Manojlovic1998"
-        target="_blank"
-        class="hover:text-link-primary-hover transition-colors duration-200 ease-in-out animate"
-      >
-        GitHub
+
+    <div class="flex flex-col gap-4 border-t border-line py-8 text-sm text-fg-subtle md:flex-row md:items-center md:justify-between">
+      <p>
+        &copy; {currentYear} Nemanja Manojlovic. Designed &amp; developed in
+        Sweden.
+      </p>
+      <a href="#top" class="inline-flex items-center gap-1.5 hover:text-accent">
+        Back to top
+        <Icon
+          icon="arrow-right"
+          size="0.95em"
+          color="stroke-current"
+          className="-rotate-90"
+        />
       </a>
-      <a
-        href="https://codepen.io/nemanja-manojlovic"
-        target="_blank"
-        class="hover:text-link-primary-hover transition-colors duration-200 ease-in-out animate"
-      >
-        CodePen
-      </a>
-    </p>
+    </div>
   </div>
 </footer>
+
+<style>
+  .contact-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(
+        32rem 22rem at 100% 0%,
+        var(--ds-glow-violet),
+        transparent 70%
+      ),
+      radial-gradient(
+        26rem 18rem at 85% 100%,
+        var(--ds-glow-rose),
+        transparent 70%
+      ),
+      radial-gradient(
+        22rem 16rem at 60% 50%,
+        var(--ds-glow-aqua),
+        transparent 70%
+      );
+  }
+</style>

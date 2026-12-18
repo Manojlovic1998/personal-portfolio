@@ -1,0 +1,84 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import SectionHeader from "../ui/SectionHeader.astro";
+
+import dog2 from "../../assets/hobbies/dog-photo2.webp";
+import dog3 from "../../assets/hobbies/dog-photo3.webp";
+import dog4 from "../../assets/hobbies/dog-photo4.webp";
+import photo1 from "../../assets/hobbies/photography1.webp";
+import photo2 from "../../assets/hobbies/photography2.webp";
+import photo3 from "../../assets/hobbies/photography3.webp";
+import photo4 from "../../assets/hobbies/photography4.webp";
+import photo5 from "../../assets/hobbies/photography5.webp";
+import photo6 from "../../assets/hobbies/photography6.webp";
+
+type Photo = { src: ImageMetadata; alt: string };
+
+// Columns drift at different speeds while scrolling (data-parallax).
+const columns: { parallax: string; photos: Photo[] }[] = [
+  {
+    parallax: "0.06",
+    photos: [
+      { src: dog3, alt: "A black cane corso standing outdoors." },
+      { src: dog2, alt: "A black, white and brown collie looking up." },
+    ],
+  },
+  {
+    parallax: "-0.05",
+    photos: [
+      { src: photo1, alt: "Close-up of purple aster flowers." },
+      { src: photo2, alt: "Teal leaves against a dark background." },
+    ],
+  },
+  {
+    parallax: "0.1",
+    photos: [
+      { src: photo4, alt: "Yellow black-eyed Susan flowers." },
+      { src: photo3, alt: "A single red rose." },
+      { src: photo5, alt: "A pink rose in bloom." },
+    ],
+  },
+  {
+    parallax: "-0.03",
+    photos: [
+      { src: photo6, alt: "Dark green conifer branches." },
+      {
+        src: dog4,
+        alt: "A black cane corso surrounded by glowing butterflies.",
+      },
+    ],
+  },
+];
+---
+
+<section aria-labelledby="hobbies-title" class="container-page">
+  <SectionHeader
+    id="hobbies-title"
+    eyebrow="Off the clock"
+    title="Beyond the code"
+    description="My hobbies are designing logos, illustrations, and user interfaces, hobbyist photography, tinkering with electronics and spending time with dogs."
+    align="center"
+  />
+
+  <div class="mt-16 grid grid-cols-2 md:mt-24 items-start gap-3 md:grid-cols-4 md:gap-4">
+    {columns.map(({ parallax, photos }) => (
+      <div class="flex flex-col gap-3 md:gap-4" data-parallax={parallax}>
+        {photos.map(({ src, alt }) => (
+          <div
+            class="overflow-hidden rounded-2xl border border-line shadow-soft"
+            data-reveal
+          >
+            <Image
+              src={src}
+              alt={alt}
+              widths={[320, 480, 720]}
+              sizes="(min-width: 768px) 25vw, 50vw"
+              class="h-auto w-full transition-transform duration-700 hover:scale-105"
+            />
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>

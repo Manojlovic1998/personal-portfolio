@@ -31,14 +31,15 @@ const {
 <title>{title}</title>
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Rubik:wght@500;600&display=swap"
-  rel="stylesheet"
-/>
-
 <script is:inline>
+  // Scroll-reveal content starts hidden only when JS runs (see design-system.css).
+  // If the motion script hasn't started within 4s, show everything anyway.
+  document.documentElement.classList.add("js");
+  setTimeout(() => {
+    if (!document.documentElement.classList.contains("motion-ready"))
+      document.documentElement.classList.add("motion-fallback");
+  }, 4000);
+
   // This code is inlined in the head to make dark mode instant & blocking.
   const getThemePreference = () => {
     if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
@@ -51,15 +52,6 @@ const {
   const isDark = getThemePreference() === "dark";
   document.documentElement.classList[isDark ? "add" : "remove"]("dark");
 
-  if (typeof localStorage !== "undefined") {
-    // Watch the document element and persist user preference when it changes.
-    const observer = new MutationObserver(() => {
-      const isDark = document.documentElement.classList.contains("dark");
-      localStorage.setItem("theme", isDark ? "dark" : "light");
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-  }
+  // The theme is saved only when the visitor uses the toggle (ThemeToggle.astro),
+  // so until then the site follows the OS setting.
 </script>
