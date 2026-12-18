@@ -5,9 +5,13 @@ import Icon from "./Icon.astro";
 
 interface Props {
   project: CollectionEntry<"work">;
+  /** Heading level of the card title, to fit the page's outline (default h3). */
+  headingLevel?: 2 | 3;
 }
 
-const { data, id } = Astro.props.project;
+const { project, headingLevel = 3 } = Astro.props;
+const { data, id } = project;
+const Heading = `h${headingLevel}` as const;
 const base = import.meta.env.BASE_URL;
 // Titles may start with an emoji (e.g. "🎨 Jelly…"): keep it out of the heading.
 // The logo is decorative here: the card's heading already names the project.
@@ -39,7 +43,9 @@ const title = data.title.replace(/^\p{Extended_Pictographic}\s*/u, "");
         <Icon icon="arrow-right" size="1rem" color="stroke-current" />
       </span>
     </div>
-    <h3 class="font-display text-2xl font-semibold text-fg">{title}</h3>
+    <Heading class="font-display text-2xl font-semibold text-fg">
+      {title}
+    </Heading>
     <p class="text-fg-muted">{data.description}</p>
     <ul class="mt-auto flex flex-wrap gap-2 pt-3">
       {data.tags.map((tag) => (
