@@ -12,6 +12,11 @@ const {
   description = "The personal site of Nemanja Manojlovic",
   image,
 } = Astro.props;
+
+// Social sites need an absolute image URL.
+const imageUrl = image
+  ? new URL(image, Astro.site ?? Astro.url).href
+  : undefined;
 ---
 
 <meta charset="UTF-8" />
@@ -23,7 +28,7 @@ const {
 <meta property="og:title" content={title} />
 <meta property="og:type" content="website" />
 <meta property="og:url" content={Astro.url} />
-{image && <meta property="og:image" content={image} />}
+{imageUrl && <meta property="og:image" content={imageUrl} />}
 <meta property="og:site_name" content={title} />
 <meta property="og:locale" content="en_US" />
 
