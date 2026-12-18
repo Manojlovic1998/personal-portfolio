@@ -1,11 +1,12 @@
 ---
-import { Image, getImage } from "astro:assets";
+import { Image } from "astro:assets";
 import { type CollectionEntry, getCollection, render } from "astro:content";
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../../components/Icon.astro";
 import WorkCard from "../../components/WorkCard.astro";
 import PageHeader from "../../components/ui/PageHeader.astro";
+import { SITE_NAME, ogImagePath, plainTitle } from "../../lib/seo";
 
 interface Props {
   entry: CollectionEntry<"work">;
@@ -28,18 +29,27 @@ const { entry, next } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 const base = import.meta.env.BASE_URL;
-const title = data.title.replace(/^\p{Extended_Pictographic}\s*/u, "");
+const title = plainTitle(data.title);
 
-const ogSource = data.img ?? data.img_preview;
-const ogImage = ogSource
-  ? (await getImage({ src: ogSource, width: 1200, format: "webp" })).src
-  : undefined;
+const site = Astro.site ?? Astro.url;
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description: data.description.trim(),
+  datePublished: data.publishDate.toISOString(),
+  image: new URL(ogImagePath(`work/${entry.id}`), site).href,
+  author: { "@type": "Person", name: SITE_NAME, url: new URL(base, site).href },
+  keywords: data.tags.join(", "),
+};
 ---
 
 <BaseLayout
   title={`${title} | Nemanja Manojlovic`}
-  description={data.description}
-  image={ogImage}
+  description={data.description.trim()}
+  image={ogImagePath(`work/${entry.id}`)}
+  type="article"
+  jsonLd={articleJsonLd}
 >
   <PageHeader
     eyebrow={String(data.publishDate.getFullYear())}
