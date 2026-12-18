@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { caseStudies } from "./routes";
+import { caseStudiesWith3D } from "./routes";
 
 // A browser without WebGL: the 3D views show their poster images instead,
 // the background field is left out, and nothing throws.
@@ -7,10 +7,7 @@ test.use({
   launchOptions: { args: ["--disable-webgl", "--disable-3d-apis"] },
 });
 
-const routes = [
-  "/",
-  ...caseStudies.filter((route) => route.includes("nebulr")),
-];
+const routes = ["/", ...caseStudiesWith3D];
 
 for (const route of routes) {
   test(`${route} falls back to the poster images`, async ({ page }) => {
