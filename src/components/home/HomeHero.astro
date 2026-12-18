@@ -1,0 +1,125 @@
+---
+import Icon from "../Icon.astro";
+import View3D from "../View3D.astro";
+import ButtonLink from "../ui/ButtonLink.astro";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<section
+  aria-labelledby="hero-title"
+  class="container-page relative grid min-h-[calc(100svh-7rem)] items-center gap-6 pt-6 pb-16 md:grid-cols-12 md:pt-0 md:gap-8 md:pb-24"
+  data-hero
+>
+  <div class="relative md:col-span-7">
+    <p
+      class="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 py-1.5 pr-4 pl-2 text-sm font-medium text-fg-muted shadow-soft backdrop-blur"
+      data-hero-item
+    >
+      <span class="relative flex size-2.5">
+        <span class="absolute inline-flex size-full animate-ping rounded-full bg-brand-500 opacity-60 motion-reduce:animate-none"></span>
+        <span class="relative inline-flex size-2.5 rounded-full bg-brand-600"></span>
+      </span>
+      Software Engineer &amp; Writer
+    </p>
+
+    <h1
+      id="hero-title"
+      class="mt-7 font-display text-display-1 font-semibold text-fg"
+      data-hero-item
+      data-hero-split
+    >
+      Hello, my name is <span class="text-gradient">Nemanja Manojlovic</span>
+    </h1>
+
+    <p class="mt-7 max-w-xl text-lg text-fg-muted md:text-xl" data-hero-item>
+      I am a Software Engineer who is currently based in Stockholm, Sweden.
+    </p>
+
+    <div class="mt-10 flex flex-wrap gap-3" data-hero-item>
+      <ButtonLink href={`${base}work/`} size="lg" magnetic>
+        View my work
+        <Icon
+          icon="arrow-right"
+          size="1.1em"
+          color="stroke-current"
+          className="transition-transform duration-300 group-hover:translate-x-0.5"
+        />
+      </ButtonLink>
+      <ButtonLink
+        href="mailto:contact@nemanjamanojlovic.com"
+        variant="secondary"
+        size="lg"
+      >
+        Get in touch
+      </ButtonLink>
+    </div>
+  </div>
+
+  <div class="relative md:col-span-5" data-hero-item>
+    <div class="hero-orb" aria-hidden="true"></div>
+    <View3D
+      scene="avatar"
+      label="3D model of Nemanja standing; on larger screens it turns to look at your pointer."
+      class="h-[26rem] w-full md:h-[36rem]"
+      displayHeight={576}
+      priority
+    />
+  </div>
+
+  <div
+    class="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs font-medium tracking-widest text-fg-subtle uppercase md:flex"
+    aria-hidden="true"
+    data-hero-item
+  >
+    Scroll
+    <span class="scroll-line"></span>
+  </div>
+</section>
+
+<style>
+  .hero-orb {
+    position: absolute;
+    inset: 8% 4% 4%;
+    border-radius: 9999px;
+    background:
+      radial-gradient(closest-side, var(--ds-glow-violet), transparent 100%),
+      radial-gradient(
+        closest-side at 70% 70%,
+        var(--ds-glow-aqua),
+        transparent 100%
+      );
+    filter: blur(8px);
+  }
+
+  .scroll-line {
+    position: relative;
+    width: 1px;
+    height: 2.5rem;
+    overflow: hidden;
+    background: var(--ds-line);
+  }
+
+  .scroll-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ds-accent);
+    animation: scroll-line 2.2s var(--ease-out-expo) infinite;
+  }
+
+  @keyframes scroll-line {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-line::after {
+      animation: none;
+    }
+  }
+</style>

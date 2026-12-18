@@ -1,38 +1,39 @@
 ---
-import Button from "./Button.astro";
 import PopUp from "./PopUp.astro";
 
 interface Props {
-  className?: string | null | undefined;
+  class?: string;
 }
 
-const { className } = Astro.props;
+const { class: className } = Astro.props;
 ---
 
 <div class={className}>
-  <h2 class="text-skin-base dark:text-skin-base-dark font-semibold text-2xl text-center md:text-start animate">
-    Newsletter
-  </h2>
-  <p class="font-semibold text-skin-muted dark:text-skin-muted-dark mt-4 mb-4 text-center md:text-start animate">
-    Get new articles delivered to your inbox!
-  </p>
+  <h2 class="text-sm font-semibold text-fg">Newsletter</h2>
+  <p class="mt-4 text-fg-muted">Get new articles delivered to your inbox.</p>
   <form
-    class="flex flex-col items-center md:flex-row gap-2"
+    class="mt-4 flex gap-2 rounded-full border border-line bg-surface p-1.5 shadow-soft focus-within:border-accent"
     id="newsletterForm"
     method="POST"
   >
+    <label for="email" class="sr-only">
+      Email address
+    </label>
     <input
       type="email"
       name="email"
       id="email"
-      class="border pl-2 py-3 rounded-lg shadow-input dark:text-skin-muted-dark dark:shadow-none border-input-primary dark:border-input-primary-dark/16 bg-input-primary/50 dark:bg-input-primary-dark/8 filter backdrop-blur-xs animate"
-      placeholder="Enter your email address."
+      class="min-w-0 flex-1 bg-transparent pl-4 text-fg outline-none placeholder:text-fg-subtle"
+      placeholder="you@example.com"
       autocomplete="email"
       required
     />
-    <Button type="primary" className="animate">
+    <button
+      type="submit"
+      class="h-10 shrink-0 rounded-full bg-accent-solid px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-solid-hover"
+    >
       Subscribe
-    </Button>
+    </button>
   </form>
   <PopUp title="Modal" description="Modal" timer={2} />
 </div>
