@@ -2,7 +2,7 @@
 
 Integration branch: `v2` (release candidate for GitHub Pages; `main` stays the live site until launch)
 Base framework: **Astro** (kept)
-Status: **Phases 1–2 done** (stack upgrade; shared 3D engine). **Phase 3 in progress**: design system, GSAP motion, new shell (nav, footer) and home page are in review; About, Work, case studies and 404 follow in the next PR.
+Status: **Phases 1–2 done** (stack upgrade; shared 3D engine). **Phase 3 in progress**: design system, GSAP motion, new shell and home page merged; About, Work, case studies and 404 next. **Phase 4 started**: avatar clips and reactions in review.
 
 ### Branching
 
@@ -151,7 +151,7 @@ src/three/
 | Scroll down                            | Avatar turns to watch the page scroll, camera dollies out and the avatar settles into a smaller "companion" pose  |
 | Theme toggle                           | Scene lighting animates from daylight to a neon/night setup                                                       |
 
-**Needs from you:** the avatar only has a single idle clip. The best result is 3–5 extra Mixamo clips (wave, nod, thumbs-up, shrug, look-around) exported "without skin" for the same rig. I can't log in to Mixamo for you. If you can't, I'll fall back to **procedural** bone animation (wave/nod done in code), which works but looks stiffer.
+**Done:** six Mixamo clips (wave, nod, thumbs-up, shrug, look-around, point) are in `models-src/clips/`. `scripts/build-avatar-clips.mjs` retargets them onto the avatar (its bind pose is an A-pose and Blender re-oriented some bones, so they can't be copied as-is); `npm run models:optimize` runs it.
 
 ### 5.2 Project models (Nblocks, Northwhistle, future ones)
 
@@ -294,7 +294,7 @@ Content collections move to the Astro 5+ **Content Layer API** (`src/content.con
 
 ## 10. Open questions for you
 
-1. **Mixamo clips:** can you export 3–5 reaction clips for the avatar (list in 5.1), or should I go procedural?
+1. ~~**Mixamo clips**~~: done, six clips added.
 2. **Design direction:** keep your current brand colors, or open to a new palette? Any sites you like the feel of?
 3. **Scope of stretch features:** skills physics playground and 3D photo strip, in or out?
 4. **Blog:** keep linking out to Hashnode, or add an on-site `/blog` list?
