@@ -8,7 +8,7 @@ Status: **Phases 1–2 done** (stack upgrade; shared 3D engine). Next: Phase 3, 
 
 - `main`: the live site. Untouched until launch.
 - `v2`: the new site. Each piece of work lands here through a pull request, so `v2` always builds and can be previewed.
-- `feature/<topic>`: one branch and one PR into `v2` per piece of work. When a PR depends on another that isn't merged yet, it targets that branch instead and GitHub retargets it to `v2` once the first is merged.
+- `feature/<topic>`: one branch and one PR into `v2` per piece of work, always branched from the latest `v2`. PRs are not stacked: a PR based on another feature branch merges into that branch, not into `v2`, unless the first branch is deleted before it merges.
 
 ---
 
