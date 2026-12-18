@@ -3,6 +3,7 @@ import {
   AnimationMixer,
   Bone,
   Euler,
+  Group,
   LoopOnce,
   MathUtils,
   Mesh,
@@ -17,7 +18,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { loadGLTF, modelUrl } from "../core/assets";
 import { clamp, damp } from "../core/math";
 import type { SceneContext, SceneInstance } from "../core/types";
-import { addLights, onBreakpoint, setTouchScroll } from "./shared";
+import { addLights, onBreakpoint, setTouchScroll, watchTheme } from "./shared";
 
 /** Clips the avatar plays when clicked, picked at random (never twice in a row). */
 const CLICK_REACTIONS = ["nod", "thumbs-up", "shrug"];
@@ -27,6 +28,12 @@ const IDLE_VARIETY_AFTER = [14, 22] as const;
 const FADE = 0.4;
 /** The greeting wave plays once per browser session. */
 const GREETED_KEY = "avatar-greeted";
+/** As the hero scrolls away the avatar turns toward the content (degrees)… */
+const SCROLL_TURN = 22;
+/** …and looks down at it (degrees, added to the neck). */
+const SCROLL_LOOK_DOWN = 14;
+/** Coming back to the top after scrolling well past: a wave, at most this often (s). */
+const WELCOME_BACK_COOLDOWN = 30;
 
 interface Joint {
   bone: Bone;
@@ -86,14 +93,17 @@ export default async function createAvatarScene(
 
   camera.position.set(2.3, 0, 0);
   renderer.shadowMap.enabled = true;
-  const { mainLight } = addLights(scene);
+  const { mainLight } = addLights(ctx);
   mainLight.castShadow = true;
 
   const gltf = await loadGLTF(modelUrl("avatar"));
   const model = gltf.scene.children[0];
   model.position.set(0, -0.9, 0);
   model.rotation.z = MathUtils.degToRad(-90);
-  scene.add(model);
+  // Turning happens on this pivot (world up axis), not on the model itself.
+  const rig = new Group();
+  rig.add(model);
+  scene.add(rig);
 
   // Animation: the idle clip loops; reactions crossfade over it and back.
   // Head tracking is added on top of whatever the clips do (see update).
@@ -253,6 +263,27 @@ export default async function createAvatarScene(
   floor.position.set(0, -0.9, 0);
   floor.receiveShadow = true;
   scene.add(floor);
+  // A 10% shadow disappears on the dark page.
+  watchTheme(ctx, (dark) => {
+    (floor.material as ShadowMaterial).opacity = dark ? 0.28 : 0.1;
+  });
+
+  // Scroll: 0 while the view is in place, 1 once it has scrolled up by
+  // most of its height.
+  let scroll = 0;
+  let scrolledAway = false;
+  let sinceWelcome = WELCOME_BACK_COOLDOWN;
+  const scrollTarget = () => {
+    const rect = element.getBoundingClientRect();
+    return clamp((100 - rect.top) / (rect.height * 0.8), 0, 1);
+  };
+  // Tracked from scroll events: frames stop while the view is off screen,
+  // so the update loop can miss the visitor leaving.
+  const onScroll = () => {
+    if (scrollTarget() > 0.7) scrolledAway = true;
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  ctx.onDispose(() => window.removeEventListener("scroll", onScroll));
 
   const controls = new OrbitControls(camera, element);
   controls.enableDamping = true;
@@ -312,6 +343,24 @@ export default async function createAvatarScene(
         }
         sinceReaction += dt;
         if (!current && sinceReaction > nextIdleVariety) react("look-around");
+
+        // Scroll choreography: turn toward the content and look down at it.
+        const target = scrollTarget();
+        scroll = damp(scroll, target, 6, dt);
+        rig.rotation.y = MathUtils.degToRad(-SCROLL_TURN * scroll);
+        // Back at the top after scrolling well past: welcome back.
+        sinceWelcome += dt;
+        // No idle look-around while the visitor is reading further down.
+        if (target > 0.3) sinceReaction = 0;
+        if (
+          scrolledAway &&
+          target < 0.05 &&
+          sinceWelcome > WELCOME_BACK_COOLDOWN &&
+          react("wave")
+        ) {
+          scrolledAway = false;
+          sinceWelcome = 0;
+        }
       }
 
       // The mixer only writes values that changed since the last frame, so
@@ -340,8 +389,10 @@ export default async function createAvatarScene(
           JOINT_RESPONSIVENESS,
           dt,
         );
+        const lookDown =
+          joint.bone.name === "mixamorigNeck" ? SCROLL_LOOK_DOWN * scroll : 0;
         lookEuler.set(
-          MathUtils.degToRad(joint.current.y * lookWeight),
+          MathUtils.degToRad(joint.current.y * lookWeight + lookDown),
           MathUtils.degToRad(joint.current.x * lookWeight),
           0,
         );
