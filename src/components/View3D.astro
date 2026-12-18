@@ -66,6 +66,12 @@ const posterWidth = Math.round(displayHeight * POSTER_ASPECT);
     position: relative;
   }
 
+  /* Interactive views are focusable (arrow keys, Enter). */
+  .view3d:focus-visible {
+    outline: 2px solid var(--ds-accent);
+    outline-offset: 4px;
+  }
+
   .view3d-poster {
     position: absolute;
     inset: 0;
