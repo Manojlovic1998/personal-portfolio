@@ -14,6 +14,7 @@ const scenes: Record<string, () => Promise<SceneFactory>> = {
           model: "nblocks",
           scale: 0.01,
           camera: [-2, 1, 4],
+          action: "explode",
         }),
     ),
   northwhistle: () =>
@@ -25,6 +26,7 @@ const scenes: Record<string, () => Promise<SceneFactory>> = {
           position: [0, -1, 0.5],
           camera: [-2, -1, 4],
           lights: { ambient: 0.4, main: 3.5 },
+          action: "spin",
         }),
     ),
 };
