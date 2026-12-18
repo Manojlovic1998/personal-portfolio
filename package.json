@@ -12,7 +12,9 @@
     "prepare": "husky",
     "prettier:write": "prettier . --write --cache --ignore-unknown",
     "prettier:check": "prettier . --check",
-    "check": "astro check"
+    "check": "astro check",
+    "models:optimize": "./scripts/optimize-models.sh",
+    "posters": "node scripts/capture-posters.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -26,10 +28,13 @@
   "homepage": "https://github.com/Manojlovic1998/personal-portfolio#readme",
   "author": "Nemanja Manojlovic",
   "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
     "@types/three": "^0.187.0",
     "husky": "^9.1.7",
+    "playwright": "1.63.0",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.3",
     "typescript": "^6"
   },
