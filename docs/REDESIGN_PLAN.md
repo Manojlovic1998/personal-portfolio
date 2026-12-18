@@ -276,6 +276,27 @@ Content collections move to the Astro 5+ **Content Layer API** (`src/content.con
 3. Merge `v2` into `main`; the existing Pages workflow publishes to `nemanjamanojlovic.com`.
 4. Old version stays reachable via the `v1` git tag for rollback.
 
+#### Launch checklist
+
+Still needed from you before launch:
+
+- [ ] HORISEN start date (the About page shows "Present" with no start).
+- [ ] The months for AgentDock and ThemeForge (both are placeholders set to January 2026).
+- [ ] About page content: background, skills, hobbies and tone.
+- [ ] Choose how to preview (section 9). The CI build artifact already works as option 2.
+- [ ] In the repository's Pages settings, confirm the custom domain is set. `.public/CNAME` can then be deleted.
+
+Launch steps:
+
+- [ ] Tag the current `main` as `v1` (I can push the tag once you say so).
+- [ ] Merge `v2` into `main`; the Pages workflow publishes it.
+- [ ] Check the live site, its share images, `sitemap-index.xml` and `rss.xml`.
+- [ ] Delete merged `feature/*` branches.
+
+Saved for later (privacy):
+
+- Commits from April 2023 to March 2024 show a personal email address as the author. The repository is public, so anyone can see it in the history. "Keep my email addresses private" is on, so new commits made on github.com are covered. Also turn on "Block command line pushes that expose my email", and set `git config --global user.email` to the `…@users.noreply.github.com` address on each computer. Removing the address from the old commits would mean rewriting the whole history and force-pushing every branch, which isn't recommended.
+
 ---
 
 ## 9. Deployment on GitHub Pages
