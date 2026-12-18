@@ -35,16 +35,10 @@ const { class: className } = Astro.props;
       Subscribe
     </button>
   </form>
-  <PopUp title="Modal" description="Modal" timer={2} />
+  <PopUp />
 </div>
 
 <script>
-  interface PopUpElement extends HTMLElement {
-    openPopUp: () => void;
-    closePopUp: () => void;
-    connectCallbacks: () => void;
-  }
-
   const subscribe = async (email: string) => {
     // Change for production
     const subscribeURL =
@@ -105,7 +99,9 @@ const { class: className } = Astro.props;
   }
 
   const showNewsletterModal = (heading: string, body: string) => {
-    const popUpModal = document.getElementById("pop-up-modal") as PopUpElement;
+    const popUpModal = document.getElementById(
+      "pop-up-modal",
+    ) as HTMLDialogElement;
 
     const popUpModalHeading = document.getElementById(
       "pop-up-modal-heading",
@@ -130,6 +126,6 @@ const { class: className } = Astro.props;
     // Append the p to the modal body
     popUpModalBody.appendChild(modalBodyParagraph);
 
-    popUpModal.connectCallbacks();
+    popUpModal.showModal();
   };
 </script>

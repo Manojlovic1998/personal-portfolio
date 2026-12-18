@@ -1,554 +1,500 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
 
-import ContactCTA from "../components/ContactCTA.astro";
-import Hero from "../components/Hero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import PageHeader from "../components/ui/PageHeader.astro";
+import qrCode from "../assets/qr-code-resume.webp";
+
+const base = import.meta.env.BASE_URL;
+const cvUrl = `${base}assets/pdf/Nemanja Manojlovic CV.pdf`;
+
+const experience = [
+  {
+    role: "Full-Stack Software Engineer",
+    org: "Nebulr Group",
+    place: "Stockholm, Sweden",
+    period: "Aug 2022 – Mar 2023",
+    points: [
+      "Collaborated on the creation of underlying infrastructure for new products.",
+      "Maintained and extended the current infrastructure supporting the NorthWhistle product.",
+      "Designed and implemented proprietary cloud microservice solutions and client-side plugins using React, CLI, and SDKs.",
+      "Automated tasks through DevOps practices to improve development efficiency.",
+      "Administered and created monorepos and associated stack's toolchains, including Webpack, Yarn, NPM, Tailwind, PostCSS, and BabelJS.",
+      "Utilised GraphQL for efficient data querying and manipulation.",
+      "Leveraged Jira for issue tracking and project management.",
+      "Worked on SDK development, Web Services API, and integrating OAuth 2.0 and OpenID Connect (OIDC) for secure authentication.",
+      "Contributed to GitHub repositories and utilised GitHub Actions for automated workflows.",
+      "Developed applications using TypeScript, Next.js, and React Native. Employed Docker for containerization and deployment.",
+    ],
+  },
+  {
+    role: "Full-Stack Software Engineer",
+    org: "Freelance / contract basis",
+    place: "Self-employed",
+    period: "Jan 2021 – Jan 2022",
+    points: [
+      "Successfully executed multiple contract projects, delivering high-quality software solutions for clients in diverse industries.",
+      "Implemented Continuous Integration and Continuous Deployment (CI/CD) pipelines, reducing deployment time by 40% and ensuring efficient and reliable software releases.",
+      "Designed and developed responsive and visually appealing websites for startup companies, enhancing user experiences and online presence.",
+      "Optimised WordPress websites for performance, resulting in a 30% improvement in page loading times and user satisfaction.",
+      "Collaborated closely with clients to gather requirements, provide regular project updates, and ensure alignment with their vision and goals.",
+      "Demonstrated exceptional problem-solving skills by resolving complex technical challenges and delivering projects within specified timeframes.",
+      "Managed project timelines, scope, and resources, ensuring successful project completion and client satisfaction.",
+    ],
+  },
+];
+
+const projects = [
+  {
+    name: "Nblocks",
+    org: "Nebulr",
+    href: "https://nebulr-group.github.io/nblocks-docs/docs/getting-started/what-is-nblocks",
+    points: [
+      "Developed Nblocks, an innovative product designed to streamline application development processes.",
+      "Improved code reusability, interoperability, and code design through its frontend plugin, backend plugin, and API microservices architecture.",
+      "Empowered developers with rapid and cost-effective application development through simplified user registration and setup using a CLI tool.",
+    ],
+  },
+  {
+    name: "NorthWhistle App",
+    org: "Nebulr",
+    href: `${base}work/nebulr/northwhistle/`,
+    points: [
+      "Contributed to development of NorthWhistle, a plug-and-play whistleblowing solution empowering anonymous reporting of unethical behaviour.",
+    ],
+  },
+  {
+    name: "React TypeScript Template",
+    org: "Open source",
+    href: "https://github.com/Manojlovic1998/react-ts-template",
+    points: [
+      "Built a powerful GitHub Repository Template integrating cutting-edge technologies, enabling faster project and front-end application development.",
+      "Focused on empowering developers by providing a seamless development environment.",
+    ],
+  },
+  {
+    name: "MikiCloud website",
+    org: "Contract based",
+    href: "https://www.mikicloud.net/",
+    points: ["Designed and developed the company’s website."],
+  },
+];
+
+const education = [
+  {
+    title: "Bachelor of Science in Computer Science",
+    school: "Goldsmiths, University of London",
+    period: "2022 – ongoing",
+    coursework: [
+      "Software Design and Development",
+      "Parallel Processing",
+      "Object-Oriented Programming",
+      "Web Programming (HTML, CSS, JavaScript)",
+      "Project Management",
+      "Front-End Frameworks (React, Angular)",
+      "Data Structures and Algorithms",
+      "Back-End Development (Node.js, Django)",
+      "Programming Languages (C++, Python, JavaScript)",
+    ],
+  },
+  {
+    title: "Diploma in Software Development",
+    school: "Code Institute, Dublin, Ireland",
+    period: "2019 – 2021",
+    coursework: [
+      "Programming Languages (JavaScript, Python, Bash)",
+      "Web Programming (HTML, CSS, JavaScript)",
+      "Front-End Frameworks (Bootstrap, React, jQuery)",
+      "Back-End Development (Django, Flask)",
+      "Payment Processing (Stripe)",
+      "Databases (MySQL, Postgres, NoSQL, MongoDB)",
+      "Testing methodologies (Unit Testing, Jest)",
+      "Version Control (Git, GitHub)",
+      "Responsive Web Applications (HTML, CSS, JavaScript)",
+      "Agile Software Development",
+      "Continuous Integration/Continuous Deployment (CI/CD)",
+    ],
+  },
+  {
+    title: "Natural Science",
+    school: "International Baccalaureate, Stockholm, Sweden",
+    period: "2014 – 2017",
+    coursework: [],
+  },
+];
+
+const skills: [string, string[]][] = [
+  [
+    "Languages",
+    ["JavaScript", "TypeScript", "Python", "Ruby", "Bash", "PowerShell", "C++"],
+  ],
+  [
+    "Front-end",
+    [
+      "HTML",
+      "CSS",
+      "React",
+      "Vue",
+      "Angular",
+      "Astro",
+      "Tailwind",
+      "Bootstrap",
+      "jQuery",
+      "Three.js",
+      "GraphQL",
+      "Webpack",
+      "GSAP",
+    ],
+  ],
+  [
+    "Back-end",
+    [
+      "Django",
+      "Flask",
+      "Node.js",
+      "Express",
+      "Next",
+      "Nest",
+      "Rails",
+      "GraphQL",
+    ],
+  ],
+  ["Cloud providers", ["GCP", "AWS", "Heroku", "Digital Ocean", "Azure"]],
+  ["Databases", ["MySQL", "Postgres", "NoSQL", "MongoDB"]],
+  [
+    "CI/CD",
+    [
+      "Docker",
+      "Docker Compose",
+      "Kubernetes",
+      "kubectl",
+      "Skaffold",
+      "Minikube",
+      "Dokku",
+      "GitHub Actions",
+      "Dependabot",
+    ],
+  ],
+  ["Testing", ["Unit testing", "Jest"]],
+  ["Version control", ["Git", "GitHub", "GitLab"]],
+  ["Payments", ["Stripe"]],
+  ["Agile", ["Scrum", "Kanban"]],
+  [
+    "Design",
+    [
+      "Figma",
+      "Blender",
+      "Logo design",
+      "Vector design",
+      "3D design and modelling",
+      "Mockups",
+      "Adobe XD",
+      "Photoshop",
+    ],
+  ],
+];
+
+const leadership: [string, string[]][] = [
+  [
+    "Team collaboration",
+    [
+      "Collaborated with cross-functional teams to deliver Nblocks, and improved development time by 20%.",
+      "Coordinated tasks, timelines, and communication, completing projects ahead of schedule.",
+    ],
+  ],
+  [
+    "Initiative and innovation",
+    [
+      "Introduced streamlined processes for efficient tooling and technology setups, improving code quality and project delivery.",
+      "Built OAuth 2.0 with OpenID layer microservice for enhanced user experience and third-party integration.",
+    ],
+  ],
+  [
+    "Agile team contribution",
+    [
+      "Actively participated in agile processes, contributing ideas to enhance team efficiency and project delivery.",
+    ],
+  ],
+  [
+    "Cross-functional collaboration",
+    [
+      "Partnered with Product Managers to troubleshoot and resolve critical issues, fostering a collaborative work culture.",
+    ],
+  ],
+];
+
+const beyond: [string, string[]][] = [
+  [
+    "Programming and UI/UX blogging",
+    [
+      "Regularly publish insightful articles about programming techniques, tips, and best practices.",
+      "Share valuable insights into UI/UX design principles to enhance user experiences.",
+      "Contribute to the programming community and stay updated with industry trends.",
+    ],
+  ],
+  [
+    "Volunteering with children with special needs",
+    [
+      "Volunteered at a school for children with special needs through the International Red Cross in Serbia.",
+      "Provided hands-on assistance and guidance in physical exercises, swimming, and various associated activities.",
+      "Developed patience, empathy, and effective communication skills while contributing to the well-being of the children.",
+    ],
+  ],
+];
+
+const sectionClass =
+  "grid gap-6 border-t border-line py-14 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-12 md:py-20";
+const labelClass =
+  "font-display text-2xl font-semibold text-fg md:sticky md:top-32 md:self-start";
+const cardClass =
+  "rounded-3xl border border-line bg-surface/70 p-6 shadow-soft backdrop-blur md:p-8";
+const bulletList =
+  "mt-4 list-disc space-y-2 text-fg-muted marker:text-accent [&>li]:ms-5";
 ---
 
 <BaseLayout
   title="About | Nemanja Manojlovic"
   description="About Nemanja Manojlovic"
-  image={`${import.meta.env.BASE_URL}as sets/open-graph/about.webp`}
+  image={`${base}assets/open-graph/about.webp`}
 >
-  <div class="container max-w-[1290px] py-16 px-6">
-    <main class="flex flex-col gap-6 relative">
-      <Hero
-        title="About"
-        tagline="Thanks for stopping by. Here you can learn more more about me and my background."
-      />
-      <!-- QR Code and Download Button -->
-      <section class="relative md:absolute right-0">
-        <div class="flex flex-col">
-          <p class="font-bold text-skin-base dark:text-skin-base-dark mx-auto animate">
-            Scan to Download CV
-          </p>
-          <img
-            height="250px"
-            width="250px"
-            src=`${import.meta.env.BASE_URL}assets/qr-code-resume.webp`
-            alt="QR Code for downloading word version of Nemanja's CV."
-            class="max-h-32 max-w-[128px] mx-auto mt-3 animate"
-          />
-        </div>
-      </section>
-
-      <!-- Preamble -->
-      <section class="max-w-3xl mx-auto w-full mt-10 md:mt-16">
-        <h2 class="text-4xl font-bold text-skin-base dark:text-skin-base-dark animate">
-          Nemanja Manojlovic
-        </h2>
-        <p class="mt-3 font-medium text-skin-base dark:text-skin-muted-dark animate">
-          Sweden, Stockholm
-        </p>
+  <PageHeader
+    eyebrow="About"
+    title="Nemanja Manojlovic"
+    description="Thanks for stopping by. Here you can learn more about me and my background."
+  >
+    <ul
+      class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-fg-muted"
+      data-hero-item
+    >
+      <li class="inline-flex items-center gap-2">
+        <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+        Stockholm, Sweden
+      </li>
+      <li>
         <a
+          class="font-medium text-accent hover:text-accent-hover"
           href="mailto:contact@nemanjamanojlovic.com"
-          class="flex mt-2 text-link-primary font-medium hover:text-link-primary-hover transition-colors duration-200 ease-in-out animate"
         >
           contact@nemanjamanojlovic.com
         </a>
-        <p class="flex mt-2 font-medium text-skin-base dark:text-skin-muted-dark animate">
-          LinkedIn:
-        </p>
+      </li>
+      <li>
         <a
+          class="inline-flex items-center gap-1.5 font-medium text-accent hover:text-accent-hover"
           href="https://www.linkedin.com/in/nemanja-manojlovic/"
-          class="flex text-link-primary font-medium hover:text-link-primary-hover transition-colors duration-200 ease-in-out animate"
           target="_blank"
+          rel="noopener"
         >
-          https://www.linkedin.com/in/nemanja-manojlovic/
+          <Icon icon="linkedin-logo" size="1.1em" color="stroke-current" />
+          LinkedIn
         </a>
-      </section>
-      <!-- Summary -->
-      <section class="max-w-3xl mx-auto w-full">
-        <h2 class="text-2xl font-bold text-skin-base dark:text-skin-base-dark animate">
-          Summary
-        </h2>
+      </li>
+    </ul>
 
-        <p class="font-medium text-skin-base dark:text-skin-muted-dark mt-3 animate">
-          I am results-driven and highly skilled software engineer with 2+ years
-          of experience in developing and delivering high-quality software
-          solutions. Proficient in multiple programming languages, frameworks,
-          and methodologies. Adept at problem-solving and collaborating with
-          cross-functional teams to deliver exceptional products.
+    <div
+      slot="aside"
+      class="flex items-center gap-5 rounded-3xl border border-line bg-surface/70 p-5 shadow-soft backdrop-blur"
+    >
+      <Image
+        src={qrCode}
+        alt="QR code that links to Nemanja's CV."
+        width={112}
+        height={112}
+        class="size-28 rounded-xl bg-white p-1.5"
+      />
+      <div>
+        <p class="font-display text-lg font-semibold text-fg">
+          Curriculum vitae
         </p>
-      </section>
-      <!-- Education -->
-      <section class="max-w-3xl mx-auto w-full">
-        <h2 class="text-2xl font-bold text-skin-base dark:text-skin-base-dark animate">
-          Education
+        <p class="mt-1 text-sm text-fg-muted">Scan the code or download it.</p>
+        <ButtonLink href={cvUrl} class="mt-4" download>
+          Download CV
+        </ButtonLink>
+      </div>
+    </div>
+  </PageHeader>
+
+  <main class="container-page w-full pb-24 md:pb-32">
+    <section class={sectionClass} aria-labelledby="summary">
+      <h2 id="summary" class={labelClass} data-reveal>
+        Summary
+      </h2>
+      <p
+        class="max-w-3xl text-xl leading-relaxed text-fg md:text-2xl"
+        data-reveal
+      >
+        I am a results-driven and highly skilled software engineer with 2+ years
+        of experience in developing and delivering high-quality software
+        solutions. Proficient in multiple programming languages, frameworks, and
+        methodologies. Adept at problem-solving and collaborating with
+        cross-functional teams to deliver exceptional products.
+      </p>
+    </section>
+
+    <section class={sectionClass} aria-labelledby="experience">
+      <h2 id="experience" class={labelClass} data-reveal>
+        Experience
+      </h2>
+      <ol class="relative space-y-6 border-s border-line ps-6 md:ps-8">
+        {experience.map((job) => (
+          <li class="relative" data-reveal>
+            <span
+              class="absolute top-8 -start-[calc(1.5rem+5px)] size-2.5 rounded-full bg-accent ring-4 ring-canvas md:-start-[calc(2rem+5px)]"
+              aria-hidden="true"
+            />
+            <article class={cardClass}>
+              <header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 class="font-display text-xl font-semibold text-fg">
+                  {job.role}
+                </h3>
+                <p class="text-sm font-medium text-fg-subtle">{job.period}</p>
+              </header>
+              <p class="mt-1 font-medium text-accent">
+                {job.org} · <span class="text-fg-muted">{job.place}</span>
+              </p>
+              <ul class={bulletList}>
+                {job.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class={sectionClass} aria-labelledby="projects">
+      <h2 id="projects" class={labelClass} data-reveal>
+        Projects
+      </h2>
+      <ul class="grid gap-4 lg:grid-cols-2" data-reveal-group>
+        {projects.map((project) => {
+          const external = project.href.startsWith("http");
+          return (
+            <li>
+              <a
+                href={project.href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener" : undefined}
+                class:list={[
+                  cardClass,
+                  "group flex h-full flex-col transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-line-strong hover:shadow-lift",
+                ]}
+              >
+                <span class="flex items-start justify-between gap-4">
+                  <span>
+                    <span class="block text-sm font-medium text-fg-subtle">
+                      {project.org}
+                    </span>
+                    <span class="mt-1 block font-display text-xl font-semibold text-fg transition-colors group-hover:text-accent">
+                      {project.name}
+                    </span>
+                  </span>
+                  <span
+                    class="flex size-9 shrink-0 items-center justify-center rounded-full border border-line text-fg transition-[background-color,border-color,color,transform] duration-500 group-hover:-rotate-45 group-hover:border-accent-solid group-hover:bg-accent-solid group-hover:text-on-accent"
+                    aria-hidden="true"
+                  >
+                    <Icon
+                      icon="arrow-right"
+                      size="1rem"
+                      color="stroke-current"
+                    />
+                  </span>
+                </span>
+                <ul class={bulletList}>
+                  {project.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <section class={sectionClass} aria-labelledby="education">
+      <h2 id="education" class={labelClass} data-reveal>
+        Education
+      </h2>
+      <ul class="space-y-4">
+        {education.map((item) => (
+          <li class={cardClass} data-reveal>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 class="font-display text-xl font-semibold text-fg">
+                {item.title}
+              </h3>
+              <p class="text-sm font-medium text-fg-subtle">{item.period}</p>
+            </div>
+            <p class="mt-1 font-medium text-accent">{item.school}</p>
+            {item.coursework.length > 0 && (
+              <>
+                <p class="mt-5 text-sm font-medium text-fg-subtle">
+                  Relevant coursework
+                </p>
+                <ul class="mt-3 flex flex-wrap gap-2">
+                  {item.coursework.map((course) => (
+                    <li class="rounded-full bg-surface-muted px-3 py-1 text-sm text-fg-muted">
+                      {course}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class={sectionClass} aria-labelledby="skills">
+      <h2 id="skills" class={labelClass} data-reveal>
+        Technical skills
+      </h2>
+      <dl class="grid gap-x-8 gap-y-7 sm:grid-cols-2" data-reveal-group>
+        {skills.map(([group, items]) => (
+          <div>
+            <dt class="text-sm font-medium tracking-wide text-fg-subtle uppercase">
+              {group}
+            </dt>
+            <dd class="mt-3">
+              <ul class="flex flex-wrap gap-2">
+                {items.map((item) => (
+                  <li class="rounded-full border border-line bg-surface/70 px-3 py-1 text-sm font-medium text-fg">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    {[
+      { id: "leadership", title: "Leadership", groups: leadership },
+      { id: "beyond", title: "Beyond work", groups: beyond },
+    ].map((section) => (
+      <section class={sectionClass} aria-labelledby={section.id}>
+        <h2 id={section.id} class={labelClass} data-reveal>
+          {section.title}
         </h2>
-        <ul class="font-medium text-skin-base dark:text-skin-muted-dark mt-3">
-          <li>
-            <p class="animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Diploma in Software Development
-              </b>
-              , Code Institute, Dublin, Ireland 2019-2021
-            </p>
-            <p class="font-bold text-skin-base dark:text-skin-base-dark animate">
-              Relevant Coursework:
-            </p>
-            <ul class="list-disc list-inside mt-1">
-              <li class="animate">
-                Programming Languages (JavaScript, Python, Bash)
-              </li>
-              <li class="animate">Web Programming (HTML, CSS, JavaScript)</li>
-              <li class="animate">
-                Front-End Frameworks (Bootstrap, React, jQuery)
-              </li>
-              <li class="animate">Back-End Development (Django, Flask)</li>
-              <li class="animate">Payment Processing (Stripe)</li>
-              <li class="animate">
-                Databases (MySQL, Postgres, NoSQL, MongoDB)
-              </li>
-              <li class="animate">
-                Testing methodologies (Unit Testing, Jest)
-              </li>
-              <li class="animate">Version Control (Git, GitHub)</li>
-              <li class="animate">
-                Responsive Web Applications (HTML, CSS, Javascript)
-              </li>
-              <li class="animate">
-                Agile Software Development (Agile methodologies, collaborating
-                in a team environment)
-              </li>
-              <li class="animate">
-                Continuous Integration/Continuous Deployment (CI/CD)
-              </li>
-            </ul>
-          </li>
-          <li>
-            <p class="mt-3 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Bachelor of Science in Computer Science
-              </b>
-              , Goldsmits, University of London, 2022-ongoing
-            </p>
-            <p class="font-bold text-skin-base dark:text-skin-base-dark animate">
-              Relevant Coursework:
-            </p>
-            <ul class="list-disc list-inside mt-1">
-              <li class="animate">Software Design and Development</li>
-              <li class="animate">Parallel Processing</li>
-              <li class="animate">Object-Oriented Programming</li>
-              <li class="animate">Web Programming (HTML, CSS, JavaScript)</li>
-              <li class="animate">Project Management</li>
-              <li class="animate">Front-End Frameworks (React, Angular)</li>
-              <li class="animate">Data Structures and Algorithms</li>
-              <li class="animate">Back-End Development (Node.js, Django)</li>
-              <li class="animate">
-                Programming Languages (C++, Python, JavaScript)
-              </li>
-            </ul>
-          </li>
-          <li>
-            <p class="mt-3 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Natural Science
-              </b>{" "}
-              International Baccalaureate, Stockholm, Sweden (2014 - 2017)
-            </p>
-          </li>
-        </ul>
+        <div class="grid gap-4 lg:grid-cols-2" data-reveal-group>
+          {section.groups.map(([title, points]) => (
+            <article class={cardClass}>
+              <h3 class="font-display text-lg font-semibold text-fg">
+                {title}
+              </h3>
+              <ul class={bulletList}>
+                {points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
       </section>
-      <!-- Technical Skills -->
-      <section class="max-w-3xl mx-auto w-full">
-        <h2 class="text-2xl font-bold text-skin-base dark:text-skin-base-dark animate">
-          Technical Skills
-        </h2>
-        <ul class="font-medium text-skin-base dark:text-skin-muted-dark mt-3">
-          <li>
-            <p class="animate">
-              <b class="text-skin-base dark:text-skin-base-dark">Languages:</b>{" "}
-              JavaScript, TypeScript, Python, Ruby, Bash, PowerShell, C++
-            </p>
-          </li>
-          <li>
-            <p class="mt-2 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">Front-End:</b>{" "}
-              HTML, CSS, JavaScript, React, Vue, Angular, Astro, Tailwind,
-              Bootstrap, jQuery, ThreeJS, GraphQL, Webpack, GSAP
-            </p>
-          </li>
-          <li>
-            <p class="mt-2 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">Back-End:</b>{" "}
-              Django, Flask, Node.js, Express, Next, Nest, Rails, GraphQL
-            </p>
-          </li>
-          <li>
-            <p class="mt-2 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Cloud Providers:
-              </b>{" "}
-              GCP, AWS, Heroku, Digital Ocean, Azure
-            </p>
-          </li>
-          <li>
-            <p class="mt-2 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">Databases:</b>{" "}
-              MySQL, Postgres, NoSQL, MongoDB
-            </p>
-          </li>
-          <li>
-            <p class="mt-2 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">Testing:</b>{" "}
-              Unit Testing, Jest
-            </p>
-          </li>
-          <li>
-            <p class="mt-2 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Version Control:
-              </b>{" "}
-              Git, GitHub, GitLab
-            </p>
-          </li>
-          <li>
-            <p class="mt-2 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Payment Processing:
-              </b>{" "}
-              Stripe
-            </p>
-          </li>
-          <li>
-            <p class="mt-2 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Agile Methodologies:
-              </b>{" "}
-              Scrum, Kanban
-            </p>
-          </li>
-          <li>
-            <p class="mt-2 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Software Design and Development:
-              </b>{" "}
-              Figma, Blender, Logo Design, Vector Design, 3D Design and
-              Modelling, Mockups, Adobe XD, Photoshop
-            </p>
-          </li>
-          <li>
-            <p class="mt-2 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Continuous Integration and Continuous Development (CI/CD):
-              </b>{" "}
-              Docker, Docker-compose, Kubernetes, Kubectl, Skaffold, Minikube,
-              Dokku, Github Actions, Dependabot
-            </p>
-          </li>
-        </ul>
-      </section>
-      <!-- Experience -->
-      <section class="max-w-3xl mx-auto w-full">
-        <h2 class="text-2xl font-bold text-skin-base dark:text-skin-base-dark animate">
-          Experience
-        </h2>
-        <ul class="font-medium text-skin-base dark:text-skin-muted-dark mt-3">
-          <li>
-            <p class="animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Full-Stack Software Engineer
-              </b>
-              , Aug 2022 - March 2023 Nebulr Group, Sweden, Stockholm
-            </p>
-            <ul class="list-disc list-inside">
-              <li class="animate">
-                Collaborated on the creation of underlying infrastructure for
-                new products.
-              </li>
-              <li class="animate">
-                Maintained and extended the current infrastructure supporting
-                the NorthWhistle product.
-              </li>
-              <li class="animate">
-                Designed and implemented proprietary cloud microservice
-                solutions and client-side plugins using React, CLI, and SDKs.
-              </li>
-              <li class="animate">
-                Automated tasks through DevOps practices to improve development
-                efficiency.
-              </li>
-              <li class="animate">
-                Administered and created monorepos and associated stack's
-                toolchains, including Webpack, Yarn, NPM, Tailwind, PostCSS, and
-                BabelJS.
-              </li>
-              <li class="animate">
-                Utilised GraphQL for efficient data querying and manipulation.
-              </li>
-              <li class="animate">
-                Leveraged Jira for issue tracking and project management.
-              </li>
-              <li class="animate">
-                Worked on SDK development, Web Services API, and integrating
-                OAuth 2.0 and OpenID Connect (OIDC) for secure authentication.
-              </li>
-              <li class="animate">
-                Contributed to GitHub repositories and utilised GitHub Actions
-                for automated workflows.
-              </li>
-              <li class="animate">
-                Developed applications using TypeScript, Next.js, and React
-                Native. Employed Docker for containerization and deployment.
-              </li>
-            </ul>
-          </li>
-          <li>
-            <p class="mt-3 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                {" "}
-                Full-Stack Software Engineer,
-              </b>{" "}
-              Jan 2021 - Jan 2022 Freelance/Contract Basis, Self-Employed
-            </p>
-            <ul class="list-disc list-inside">
-              <li class="animate">
-                Successfully executed multiple contract projects, delivering
-                high-quality software solutions for clients in diverse
-                industries.
-              </li>
-              <li class="animate">
-                Implemented Continuous Integration and Continuous Deployment
-                (CI/CD) pipelines, reducing deployment time by 40% and ensuring
-                efficient and reliable software releases.
-              </li>
-              <li class="animate">
-                Designed and developed responsive and visually appealing
-                websites for startup companies, enhancing user experiences and
-                online presence.
-              </li>
-              <li class="animate">
-                Optimised WordPress websites for performance, resulting in a 30%
-                improvement in page loading times and user satisfaction.
-              </li>
-              <li class="animate">
-                Collaborated closely with clients to gather requirements,
-                provide regular project updates, and ensure alignment with their
-                vision and goals.
-              </li>
-              <li class="animate">
-                Demonstrated exceptional problem-solving skills by resolving
-                complex technical challenges and delivering projects within
-                specified timeframes.
-              </li>
-              <li class="animate">
-                Managed project timelines, scope, and resources, ensuring
-                successful project completion and client satisfaction.
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </section>
-      <!-- Projects -->
-      <section class="max-w-3xl mx-auto w-full">
-        <h2 class="text-2xl font-bold text-skin-base dark:text-skin-base-dark animate">
-          Projects:
-        </h2>
-        <ul class="font-medium text-skin-base dark:text-skin-muted-dark mt-3">
-          <li class="animate">
-            <a
-              href="https://nebulr-group.github.io/nblocks-docs/docs/getting-started/what-is-nblocks"
-              class="font-bold text-link-primary hover:text-link-primary-hover transition-colors duration-200 ease-in-out animate"
-              target="_blank"
-            >
-              Nblocks Project,
-            </a>
-            <b class="text-skin-base dark:text-skin-base-dark"> Nebulr:</b>{" "}
-            <ul class="list-disc list-inside">
-              <li class="animate">
-                Developed Nblocks, an innovative product designed to streamline
-                application development processes.
-              </li>
-              <li class="animate">
-                Improved code reusability, interoperability, and code design
-                through its frontend plugin, backend plugin, and API
-                microservices architecture.
-              </li>
-              <li class="animate">
-                Empowered developers with rapid and cost-effective application
-                development through simplified user registration and setup using
-                a CLI tool.
-              </li>
-            </ul>
-          </li>
-          <li class="mt-2 animate">
-            <a
-              href=`${import.meta.env.BASE_URL}work/nebulr/northwhistle/`
-              class="font-bold text-link-primary hover:text-link-primary-hover transition-colors duration-200 ease-in-out animate"
-              target="_blank"
-            >
-              NorthWhistle App,
-            </a>
-            <b class="text-skin-base dark:text-skin-base-dark animate">
-              {" "}
-              Nebulr:
-            </b>{" "}
-            <ul class="list-disc list-inside">
-              <li class="animate">
-                Contributed to development of NorthWhistle, a plug-and-play
-                whistleblowing solution empowering anonymous reporting of
-                unethical behaviour.
-              </li>
-            </ul>
-          </li>
-          <li class="mt-2 animate">
-            <a
-              href="https://github.com/Manojlovic1998/react-ts-template"
-              class="font-bold text-link-primary hover:text-link-primary-hover transition-colors duration-200 ease-in-out animate"
-              target="_blank"
-            >
-              React Typescript Github Repository Template,
-            </a>
-            <b class="text-skin-base dark:text-skin-base-dark"> Open Source:</b>{" "}
-            <ul class="list-disc list-inside">
-              <li class="animate">
-                Built a powerful GitHub Repository Template integrating
-                cutting-edge technologies, enabling faster project and front-end
-                application development.
-              </li>
-              <li class="animate">
-                Focused on empowering developers by providing a seamless
-                development environment.
-              </li>
-            </ul>
-          </li>
-          <li class="mt-2 animate">
-            <a
-              href="https://www.mikicloud.net/"
-              class="font-bold text-link-primary hover:text-link-primary-hover transition-colors duration-200 ease-in-out animate"
-              target="_blank"
-            >
-              MikiCloud Company’s Website,
-            </a>{" "}
-            <b class="text-skin-base dark:text-skin-base-dark">
-              {" "}
-              Contract Based:
-            </b>{" "}
-            <ul class="list-disc list-inside">
-              <li>Designed and developed the company’s website</li>
-            </ul>
-          </li>
-        </ul>
-      </section>
-      <!-- Extra Cirricular Activities -->
-      <section class="max-w-3xl mx-auto w-full">
-        <h2 class="text-2xl font-bold text-skin-base dark:text-skin-base-dark animate">
-          Extra-curricular Activities:
-        </h2>
-        <ul class="font-medium text-skin-base dark:text-skin-muted-dark mt-3">
-          <li>
-            <p class="animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Active Programming and UI/UX Blogging:
-              </b>{" "}
-            </p>
-            <ul class="list-disc list-inside">
-              <li class="animate">
-                Regularly publish insightful articles about programming
-                techniques, tips, and best practices.
-              </li>
-              <li class="animate">
-                Share valuable insights into UI/UX design principles to enhance
-                user experiences.
-              </li>
-              <li class="animate">
-                Contribute to the programming community and stay updated with
-                industry trends.
-              </li>
-            </ul>
-          </li>
-          <li>
-            <p class="mt-2 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Volunteer Work with Children with Special Needs:
-              </b>{" "}
-            </p>
-            <ul class="list-disc list-inside">
-              <li class="animate">
-                Volunteered at a school for children with special needs through
-                the International Red Cross in Serbia.
-              </li>
-              <li class="animate">
-                Provided hands-on assistance and guidance in physical exercises,
-                swimming, and various associated activities.
-              </li>
-              <li class="animate">
-                Developed patience, empathy, and effective communication skills
-                while contributing to the well-being of the children.
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </section>
-      <!-- Leadership -->
-      <section class="max-w-3xl mx-auto w-full">
-        <h2 class="text-2xl font-bold text-skin-base dark:text-skin-base-dark animate">
-          Leadership
-        </h2>
-        <ul class="font-medium text-skin-base dark:text-skin-muted-dark mt-3">
-          <li>
-            <p class="animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Team Collaboration:
-              </b>{" "}
-            </p>
-            <ul class="list-disc list-inside">
-              <li class="animate">
-                Collaborated with cross-functional teams to deliver Nblocks, and
-                improvedevelopment time by 20%.
-              </li>
-              <li class="animate">
-                Coordinated tasks, timelines, and communication, completing
-                projects ahead of schedule.
-              </li>
-            </ul>
-          </li>
-          <li>
-            <p class="mt-2 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Initiative and Inovation:
-              </b>{" "}
-            </p>
-            <ul class="list-disc list-inside">
-              <li class="animate">
-                Introduced streamlined processes for efficient tooling and
-                technology setups, improving code quality and project delivery.
-              </li>
-              <li class="animate">
-                Built OAuth 2.0 with OpenID layer microservice for enhanced user
-                experience and third-party integration.
-              </li>
-            </ul>
-          </li>
-          <li>
-            <p class="mt-2 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Agile Team Contribution:
-              </b>{" "}
-            </p>
-            <ul class="list-disc list-inside">
-              <li class="animate">
-                Actively participated in agile processes, contributing ideas to
-                enhance team efficiency and project delivery.
-              </li>
-            </ul>
-          </li>
-          <li>
-            <p class="mt-2 animate">
-              <b class="text-skin-base dark:text-skin-base-dark">
-                Cross-Functional Collaboration:
-              </b>{" "}
-            </p>
-            <ul class="list-disc list-inside">
-              <li class="animate">
-                Partnered with Product Managers to troubleshoot and resolve
-                critical issues, fostering a collaborative work culture.
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </section>
-    </main>
-  </div>
+    ))}
+  </main>
 </BaseLayout>

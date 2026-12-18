@@ -102,7 +102,7 @@ const hipsParentWorld = worldMatrixOf(hipsNode.getParentNode());
 }
 
 /** Orthonormal frame from an "up" and a "left" direction. */
-function frameFrom(bind, get) {
+function frameFrom(get) {
   const up = get("mixamorigHead").sub(get("mixamorigHips")).normalize();
   const left = get("mixamorigLeftArm").sub(get("mixamorigRightArm"));
   const forward = new Vector3().crossVectors(left, up).normalize();
@@ -153,12 +153,8 @@ function retarget(file) {
   );
 
   // G: source world → target world, from the body's up/left directions.
-  const g = frameFrom(targetBind, (name) =>
-    targetBind.get(name).position.clone(),
-  ).multiply(
-    frameFrom(sourceBind, (name) =>
-      sourceBind.get(name).position.clone(),
-    ).invert(),
+  const g = frameFrom((name) => targetBind.get(name).position.clone()).multiply(
+    frameFrom((name) => sourceBind.get(name).position.clone()).invert(),
   );
   const gInverse = g.clone().invert();
   const scale =

@@ -1,197 +1,80 @@
 ---
-import Button from "./Button.astro";
-import Icon from "./Icon.astro";
-interface Props {
-  title: string;
-  description: string;
-  timer: number;
-}
-
-const { title, description, timer } = Astro.props;
+/**
+ * Message dialog (used by the newsletter form). Fill
+ * #pop-up-modal-heading / #pop-up-modal-body, then call showModal() on
+ * #pop-up-modal. The native <dialog> traps focus and closes on Escape;
+ * clicking the backdrop closes it too.
+ */
 ---
 
-<pop-up-modal
-  role="dialog"
-  arial-modal="false"
+<dialog
   id="pop-up-modal"
-  aria-label={description}
-  aria-hidden="true"
-  data-message={timer}
-  class="hidden w-screen h-screen backdrop-blur-xs dark:bg-modal-primary-dark/50 top-0 left-0 z-9999 fixed"
+  aria-labelledby="pop-up-modal-heading"
+  class="pop-up m-auto w-[min(32rem,calc(100vw-2rem))] rounded-3xl border border-line bg-surface p-0 text-fg shadow-lift"
 >
-  <div class="pop-up-content overflow-hidden flex justify-between flex-col dark:bg-modal-primary-dark bg-modal-primary top-1/4 -translate-x-1/2 left-1/2 absolute rounded-lg isolate max-w-2xl w-full shadow-lg min-h-80 border dark:border-card-primary-dark/16">
-    <!-- Modal Header -->
-    <div class="flex justify-between border px-8 py-3 text-skin-base dark:text-skin-base-dark dark:border-card-primary-dark/16">
-      <h2 id="pop-up-modal-heading" class="text-2xl font-bold">
-        {title}
-      </h2>
-      <button class="mt-1" id="pop-up-close-button-x">
-        <Icon
-          icon={"x"}
-          className="fill-nav-icon-muted dark:fill-icon-primary-dark"
-        />
+  <form method="dialog" class="flex flex-col gap-5 p-7">
+    <div class="flex items-start justify-between gap-6">
+      <h2
+        id="pop-up-modal-heading"
+        class="font-display text-2xl font-semibold text-fg"
+      ></h2>
+      <button
+        class="-me-2 -mt-1 flex size-10 shrink-0 items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-surface-muted hover:text-fg"
+        aria-label="Close"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          class="size-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
       </button>
     </div>
-    <!-- Modal Body -->
-    <div
-      class="grow px-8 mt-6 font-medium text-skin-muted dark:text-skin-muted-dark"
-      id="pop-up-modal-body"
-    >
-      {description}
+    <div id="pop-up-modal-body" class="text-fg-muted"></div>
+    <div class="flex justify-end">
+      <button class="h-11 rounded-full bg-accent-solid px-6 text-sm font-medium text-on-accent transition-colors hover:bg-accent-solid-hover">
+        Close
+      </button>
     </div>
-    <!-- Modal Footer -->
-    <div class="px-8 py-3 border flex justify-end dark:border-card-primary-dark/16">
-      <Button id="pop-up-close-button" type="primary">
-        Cancel
-      </Button>
-    </div>
-  </div>
-</pop-up-modal>
+  </form>
+</dialog>
 
 <script>
-  class PopUp extends HTMLElement {
-    timer: number;
-    popUpClose: HTMLElement | null;
-    popUpXClose: HTMLElement | null;
-    boundHandleOutsideClick: (event: MouseEvent) => void;
-    boundHandleEscapeKey: (event: KeyboardEvent) => void;
-    boundClosePopUp: () => void;
+  const dialog = document.getElementById("pop-up-modal");
+  if (dialog instanceof HTMLDialogElement) {
+    // A click on the backdrop lands on the <dialog> itself.
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>
 
-    constructor() {
-      super();
+<style>
+  .pop-up::backdrop {
+    background: rgb(12 11 18 / 0.45);
+    backdrop-filter: blur(4px);
+  }
 
-      this.timer = Number(this.getAttribute("data-message"));
-      this.boundHandleOutsideClick = this.handleOutsideClick.bind(this);
-      this.boundHandleEscapeKey = this.handleEscapeKey.bind(this);
-      this.boundClosePopUp = this.closePopUp.bind(this);
+  .pop-up[open] {
+    animation: pop-up-in 0.35s var(--ease-out-expo);
+  }
 
-      this.popUpClose = null;
-      this.popUpXClose = null;
-    }
-
-    /**
-     * Lifecycle method called when element is inserted in DOM
-     *
-     * @returns {void}
-     */
-    connectCallbacks() {
-      setTimeout(() => {
-        this.popUpClose = this.shadowRoot
-          ? this.shadowRoot.getElementById("pop-up-close-button")
-          : this.querySelector("#pop-up-close-button");
-
-        this.popUpXClose = this.shadowRoot
-          ? this.shadowRoot.getElementById("pop-up-close-button-x")
-          : this.querySelector("#pop-up-close-button-x");
-
-        if (!this.popUpClose) {
-          console.error("PopUp Element: No close button found");
-          return;
-        }
-
-        if (!this.popUpXClose) {
-          console.error("PopUp Element: No close button found");
-          return;
-        }
-
-        // Use the bound function for the close button
-        this.popUpClose.addEventListener("click", this.boundClosePopUp);
-        // Use the bound function for the close button x
-        this.popUpXClose.addEventListener("click", this.boundClosePopUp);
-        this.disableScroll();
-        this.openPopUp();
-
-        // Add the event listeners using the bound handlers
-        this.addEventListener("click", this.boundHandleOutsideClick);
-        document.addEventListener("keydown", this.boundHandleEscapeKey);
-      }, this.timer * 1000);
-    }
-
-    disconnectCallbacks() {
-      // Remove the event listeners using the bound handlers
-      if (this.popUpClose) {
-        this.popUpClose.removeEventListener("click", this.boundClosePopUp);
-      }
-
-      this.removeEventListener("click", this.boundHandleOutsideClick);
-      document.removeEventListener("keydown", this.boundHandleEscapeKey);
-    }
-
-    /**
-     * Outside click event handler
-     *
-     * @returns {void}
-     */
-    handleOutsideClick(event: MouseEvent) {
-      const target = event.target as HTMLElement;
-      const popUpContent = this.querySelector(".pop-up-content") as HTMLElement;
-      const isClickedOutside = !popUpContent.contains(target);
-
-      if (isClickedOutside) {
-        this.enableScroll();
-        this.closePopUp();
-        this.disconnectCallbacks();
-      }
-    }
-
-    /**
-     * Escape key event handler
-     *
-     * @returns {void}
-     */
-    handleEscapeKey(event: KeyboardEvent) {
-      const isEscapeKey = event.key === "Escape";
-
-      if (isEscapeKey) {
-        this.enableScroll();
-        this.closePopUp();
-        this.disconnectCallbacks();
-      }
-    }
-
-    /**
-     * Lifecycle method called when element is inserted in DOM
-     *
-     * @returns {void}
-     */
-    openPopUp() {
-      this.classList.remove("hidden");
-      this.classList.add("fade-in");
-      this.setAttribute("aria-hidden", "false");
-      this.disableScroll();
-    }
-
-    /**
-     * Lifecycle method called when element is removed from DOM
-     *
-     * @returns {void}
-     */
-    closePopUp() {
-      this.classList.add("hidden");
-      this.classList.remove("fade-in");
-      this.setAttribute("aria-hidden", "true");
-      this.enableScroll();
-      this.disconnectCallbacks();
-    }
-
-    /**
-     * Lifecycle method called when element is removed from DOM
-     *
-     * @returns {void}
-     */
-    disableScroll() {
-      document.body.classList.add("overflow-hidden");
-    }
-
-    /**
-     * Lifecycle method called when element is removed from DOM
-     *
-     * @returns {void}
-     */
-    enableScroll() {
-      document.body.classList.remove("overflow-hidden");
+  @keyframes pop-up-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
     }
   }
 
-  customElements.define("pop-up-modal", PopUp);
-</script>
+  @media (prefers-reduced-motion: reduce) {
+    .pop-up[open] {
+      animation: none;
+    }
+  }
+</style>
