@@ -1,8 +1,14 @@
 # Portfolio v2: Migration and Rebuild Plan
 
-Working branch: `claude/sleepy-mayer-ojkshc` (release candidate for GitHub Pages)
+Integration branch: `v2` (release candidate for GitHub Pages; `main` stays the live site until launch)
 Base framework: **Astro** (kept)
 Status: **Phase 1 done** (stack upgrade, no visual changes). Next: Phase 2, the 3D engine.
+
+### Branching
+
+- `main`: the live site. Untouched until launch.
+- `v2`: the new site. Each piece of work lands here through a pull request, so `v2` always builds and can be previewed.
+- `feature/<topic>`: one branch and one PR into `v2` per piece of work. When a PR depends on another that isn't merged yet, it targets that branch instead and GitHub retargets it to `v2` once the first is merged.
 
 ---
 
@@ -216,7 +222,7 @@ Content collections move to the Astro 5+ **Content Layer API** (`src/content.con
 ### Phase 0: Groundwork
 
 - Make the plan (this file) and agree on the open questions.
-- Add a `v2` README section; keep `main` untouched until launch.
+- Create the `v2` integration branch from `main`; keep `main` untouched until launch.
 
 ### Phase 1: Stack upgrade, no visual changes
 
@@ -260,7 +266,7 @@ Content collections move to the Astro 5+ **Content Layer API** (`src/content.con
 
 1. Deploy the branch to a **preview** first (see section 9).
 2. You review on real devices.
-3. Merge to `main`; the existing Pages workflow publishes to `nemanjamanojlovic.com`.
+3. Merge `v2` into `main`; the existing Pages workflow publishes to `nemanjamanojlovic.com`.
 4. Old version stays reachable via the `v1` git tag for rollback.
 
 ---
