@@ -13,6 +13,7 @@
     "prettier:write": "prettier . --write --cache --ignore-unknown",
     "prettier:check": "prettier . --check",
     "check": "astro check",
+    "test": "playwright test",
     "models:optimize": "./scripts/optimize-models.sh",
     "posters": "node scripts/capture-posters.mjs"
   },
@@ -31,7 +32,9 @@
   "homepage": "https://github.com/Manojlovic1998/personal-portfolio#readme",
   "author": "Nemanja Manojlovic",
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@gltf-transform/cli": "^4.5.1",
+    "@playwright/test": "^1.63.0",
     "@types/three": "^0.187.0",
     "husky": "^9.1.7",
     "playwright": "1.63.0",

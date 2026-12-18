@@ -27,9 +27,17 @@ const { title, description, image } = Astro.props;
       class="page-root relative isolate flex min-h-screen flex-col items-center overflow-x-clip"
     >
       <div class="page-glow" aria-hidden="true"></div>
+      <a
+        href="#content"
+        class="sr-only rounded-full bg-accent-solid font-medium text-on-accent shadow-lift focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-5 focus:py-2.5"
+      >
+        Skip to content
+      </a>
       <Nav />
       <!-- Room for the fixed navigation bar. -->
       <div class="h-20 shrink-0 md:h-28" aria-hidden="true"></div>
+      <!-- Target of the skip link: the page's own content starts here. -->
+      <div id="content" tabindex="-1" class="outline-none"></div>
       <slot />
       <Footer />
     </div>
