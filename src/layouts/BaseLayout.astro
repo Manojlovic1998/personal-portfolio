@@ -21,9 +21,7 @@ const { title, description, image } = Astro.props;
     <MainHead title={title} description={description} image={image} />
   </head>
   <body class="dark:bg-page-dark bg-page-light-[8%]">
-    <div
-      class="flex flex-col items-center bg-page-light/[8%] backgrounds relative overflow-y-clip overflow-x-clip"
-    >
+    <div class="flex flex-col items-center bg-page-light/[8%] backgrounds relative overflow-y-clip overflow-x-clip">
       <Nav />
       <slot />
       <Footer />
@@ -58,7 +56,7 @@ const { title, description, image } = Astro.props;
       }
 
       /* These backgrounds are displayed below the fold, so we lazy load them
-			   once the `.loaded` class has been set.  */
+      			   once the `.loaded` class has been set.  */
       :root.loaded {
         --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-mobile.webp");
         --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2.webp");

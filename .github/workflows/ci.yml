@@ -1,0 +1,39 @@
+name: CI
+
+# Type-check and build every branch and pull request. The built site is
+# uploaded as an artifact so it can be downloaded and previewed locally.
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check formatting
+        run: npm run prettier:check
+      - name: Type-check
+        run: npm run check
+      - name: Build
+        run: npm run build
+      - name: Upload built site
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-${{ github.sha }}
+          path: dist
+          retention-days: 14
