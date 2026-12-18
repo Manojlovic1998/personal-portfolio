@@ -1,11 +1,17 @@
 import {
+  type AnimationAction,
   AnimationMixer,
   Bone,
+  Euler,
+  LoopOnce,
   MathUtils,
   Mesh,
   type Object3D,
   PlaneGeometry,
+  Quaternion,
+  Raycaster,
   ShadowMaterial,
+  Vector2,
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { loadGLTF, modelUrl } from "../core/assets";
@@ -13,16 +19,19 @@ import { clamp, damp } from "../core/math";
 import type { SceneContext, SceneInstance } from "../core/types";
 import { addLights, onBreakpoint, setTouchScroll } from "./shared";
 
-/** Bones the idle clip must not animate, because the pointer drives them. */
-const POINTER_DRIVEN_BONES = new Set([
-  "mixamorigSpine",
-  "mixamorigSpine1",
-  "mixamorigSpine2",
-  "mixamorigNeck",
-]);
+/** Clips the avatar plays when clicked, picked at random (never twice in a row). */
+const CLICK_REACTIONS = ["nod", "thumbs-up", "shrug"];
+/** Seconds without any reaction before the avatar looks around on its own. */
+const IDLE_VARIETY_AFTER = [14, 22] as const;
+/** Crossfade between clips, in seconds. */
+const FADE = 0.4;
+/** The greeting wave plays once per browser session. */
+const GREETED_KEY = "avatar-greeted";
 
 interface Joint {
   bone: Bone;
+  /** The bone's pose from the clips, before the look offset is added. */
+  base: Quaternion;
   /** Max rotation in degrees. */
   limit: number;
   current: { x: number; y: number };
@@ -31,6 +40,8 @@ interface Joint {
 
 /** How quickly the head and waist catch up with the pointer. */
 const JOINT_RESPONSIVENESS = 8;
+/** Share of the head tracking kept while a reaction clip plays. */
+const LOOK_WEIGHT_DURING_REACTION = 0.25;
 
 /**
  * Rotation (in degrees) for a joint looking toward the pointer, relative to
@@ -84,17 +95,67 @@ export default async function createAvatarScene(
   model.rotation.z = MathUtils.degToRad(-90);
   scene.add(model);
 
-  // Idle animation, minus the bones that follow the pointer.
+  // Animation: the idle clip loops; reactions crossfade over it and back.
+  // Head tracking is added on top of whatever the clips do (see update).
   const mixer = new AnimationMixer(model);
-  const clip = gltf.animations[0];
-  if (clip) {
-    clip.tracks = clip.tracks.filter(
-      (track) => !POINTER_DRIVEN_BONES.has(track.name.split(".")[0]),
+  const actions = new Map<string, AnimationAction>();
+  for (const clip of gltf.animations) {
+    const action = mixer.clipAction(clip);
+    if (clip.name !== "idle") {
+      action.setLoop(LoopOnce, 1);
+      action.clampWhenFinished = true;
+    }
+    actions.set(clip.name, action);
+  }
+  const idle = actions.get("idle") ?? [...actions.values()][0];
+  idle?.play();
+  mixer.update(0);
+
+  let current: AnimationAction | undefined;
+  let lastReaction = "";
+  let sinceReaction = 0;
+  let nextIdleVariety = MathUtils.randFloat(...IDLE_VARIETY_AFTER);
+
+  /** Plays a one-off clip by name. Ignored while another one is playing. */
+  const react = (name: string) => {
+    const action = actions.get(name);
+    if (!action || !idle || reducedMotion || current) return false;
+    current = action;
+    element.dataset.avatarAction = name;
+    lastReaction = name;
+    sinceReaction = 0;
+    action.reset().setEffectiveWeight(1).play();
+    action.crossFadeFrom(idle, FADE, false);
+    return true;
+  };
+
+  const onFinished = (event: { action: AnimationAction }) => {
+    if (!idle || event.action !== current) return;
+    idle.enabled = true;
+    idle.setEffectiveTimeScale(1).setEffectiveWeight(1);
+    idle.crossFadeFrom(event.action, FADE, false);
+    current = undefined;
+    delete element.dataset.avatarAction;
+    nextIdleVariety = MathUtils.randFloat(...IDLE_VARIETY_AFTER);
+  };
+  mixer.addEventListener("finished", onFinished);
+  ctx.onDispose(() => mixer.removeEventListener("finished", onFinished));
+
+  const randomReaction = () => {
+    const options = CLICK_REACTIONS.filter(
+      (name) => name !== lastReaction && actions.has(name),
     );
-    mixer.clipAction(clip).play();
-    mixer.update(0);
+    return options[Math.floor(Math.random() * options.length)];
+  };
+
+  let greetIn = -1;
+  try {
+    if (!sessionStorage.getItem(GREETED_KEY)) greetIn = 0.8;
+  } catch {
+    greetIn = 0.8;
   }
 
+  // Pointer-driven joints: the neck follows the pointer most, the waist a bit.
   const joints: Joint[] = [];
   model.traverse((object) => {
     if (!(object instanceof Bone)) return;
@@ -107,10 +168,80 @@ export default async function createAvatarScene(
     if (limit)
       joints.push({
         bone: object,
+        base: object.quaternion.clone(),
         limit,
         current: { x: 0, y: 0 },
         target: { x: 0, y: 0 },
       });
+  });
+  let lookWeight = 1;
+  const lookEuler = new Euler();
+  const lookQuaternion = new Quaternion();
+
+  // Hit-testing the body (skinned meshes follow the current pose).
+  const raycaster = new Raycaster();
+  const ndc = new Vector2();
+  const meshes: Object3D[] = [];
+  model.traverse((object) => object instanceof Mesh && meshes.push(object));
+  const hitsAvatar = (clientX: number, clientY: number) => {
+    const rect = element.getBoundingClientRect();
+    ndc.set(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1,
+    );
+    raycaster.setFromCamera(ndc, camera);
+    return raycaster.intersectObjects(meshes, false).length > 0;
+  };
+
+  // Click (or tap, but not drag) on the body → a reaction.
+  let down: { x: number; y: number; time: number } | undefined;
+  const onPointerDown = (event: PointerEvent) => {
+    down = { x: event.clientX, y: event.clientY, time: event.timeStamp };
+  };
+  const onPointerUp = (event: PointerEvent) => {
+    if (!down) return;
+    const moved = Math.hypot(event.clientX - down.x, event.clientY - down.y);
+    const quick = event.timeStamp - down.time < 400;
+    down = undefined;
+    if (moved < 8 && quick && hitsAvatar(event.clientX, event.clientY)) {
+      const name = randomReaction();
+      if (name) react(name);
+    }
+  };
+  // Hover: pointer cursor over the body (checked at most every 100 ms).
+  let lastHoverCheck = 0;
+  const onHover = (event: PointerEvent) => {
+    if (event.pointerType !== "mouse" || reducedMotion) return;
+    if (event.timeStamp - lastHoverCheck < 100) return;
+    lastHoverCheck = event.timeStamp;
+    element.style.cursor = hitsAvatar(event.clientX, event.clientY)
+      ? "pointer"
+      : "";
+  };
+  element.addEventListener("pointerdown", onPointerDown);
+  element.addEventListener("pointerup", onPointerUp);
+  element.addEventListener("pointermove", onHover);
+  ctx.onDispose(() => {
+    element.removeEventListener("pointerdown", onPointerDown);
+    element.removeEventListener("pointerup", onPointerUp);
+    element.removeEventListener("pointermove", onHover);
+  });
+
+  // Elsewhere on the page, `data-avatar-cue="<clip>"` plays a clip on hover
+  // or keyboard focus (e.g. pointing at a call to action).
+  const onCue = (event: Event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const cue = target.closest<HTMLElement>("[data-avatar-cue]");
+    const from = (event as PointerEvent | FocusEvent).relatedTarget;
+    if (!cue || (from instanceof Node && cue.contains(from))) return;
+    react(cue.dataset.avatarCue ?? "");
+  };
+  document.addEventListener("pointerover", onCue);
+  document.addEventListener("focusin", onCue);
+  ctx.onDispose(() => {
+    document.removeEventListener("pointerover", onCue);
+    document.removeEventListener("focusin", onCue);
   });
 
   // Soft shadow on an invisible floor.
@@ -170,7 +301,32 @@ export default async function createAvatarScene(
 
   return {
     update: (dt) => {
-      if (!reducedMotion) mixer.update(dt);
+      // Greeting and idle variety.
+      if (!reducedMotion) {
+        if (greetIn >= 0 && (greetIn -= dt) < 0 && react("wave")) {
+          try {
+            sessionStorage.setItem(GREETED_KEY, "1");
+          } catch {
+            // Storage unavailable: the wave may repeat, which is fine.
+          }
+        }
+        sinceReaction += dt;
+        if (!current && sinceReaction > nextIdleVariety) react("look-around");
+      }
+
+      // The mixer only writes values that changed since the last frame, so
+      // undo last frame's look offset first, or it would pile up whenever
+      // the pose holds still (reduced motion, a clamped last frame).
+      for (const joint of joints) joint.bone.quaternion.copy(joint.base);
+      mixer.update(reducedMotion ? 0 : dt);
+      for (const joint of joints) joint.base.copy(joint.bone.quaternion);
+
+      lookWeight = damp(
+        lookWeight,
+        current ? LOOK_WEIGHT_DURING_REACTION : 1,
+        4,
+        dt,
+      );
       for (const joint of joints) {
         joint.current.x = damp(
           joint.current.x,
@@ -184,8 +340,12 @@ export default async function createAvatarScene(
           JOINT_RESPONSIVENESS,
           dt,
         );
-        joint.bone.rotation.y = MathUtils.degToRad(joint.current.x);
-        joint.bone.rotation.x = MathUtils.degToRad(joint.current.y);
+        lookEuler.set(
+          MathUtils.degToRad(joint.current.y * lookWeight),
+          MathUtils.degToRad(joint.current.x * lookWeight),
+          0,
+        );
+        joint.bone.quaternion.multiply(lookQuaternion.setFromEuler(lookEuler));
       }
       controls.update(dt);
     },

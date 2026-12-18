@@ -37,7 +37,12 @@ const base = import.meta.env.BASE_URL;
     </p>
 
     <div class="mt-10 flex flex-wrap gap-3" data-hero-item>
-      <ButtonLink href={`${base}work/`} size="lg" magnetic>
+      <ButtonLink
+        href={`${base}work/`}
+        size="lg"
+        magnetic
+        data-avatar-cue="point"
+      >
         View my work
         <Icon
           icon="arrow-right"
