@@ -18,6 +18,20 @@ All commands are run from the root of the project, from a terminal:
 
 ## Developer Notes
 
+### 3D views
+
+All 3D on the site is drawn by one shared WebGL renderer (`src/three/core/Stage.ts`).
+Pages place `<View3D scene="..." />` placeholders; the stage draws each scene into its
+placeholder's rectangle, loads it only when it is near the viewport and stops rendering
+when nothing 3D is on screen.
+
+- Scenes live in `src/three/scenes/` and are registered in `src/three/mount.ts`.
+- Source models are in `models-src/`. Run `npm run models:optimize` to rebuild the
+  compressed copies in `public/models/`.
+- Each scene has a still poster in `src/assets/posters/`, shown while the scene loads
+  and instead of it when WebGL is unavailable. After changing a scene or model, run
+  `npm run posters` (needs `npx playwright install chromium` once).
+
 ## Technologies Used
 
 - [Astro](https://astro.build/)
@@ -28,7 +42,5 @@ All commands are run from the root of the project, from a terminal:
   - Library built on top of WebGL. In this project it is used to handle rendering of 3D Objects.
 - [DRACO](https://github.com/google/draco)
   - Decoder for compressed 3D objects intended to improve the storage and transmission of 3D graphics.
-  - The decoder is self-hosted in `public/decoders/draco/`. After upgrading `three`, refresh it with
-    `cp node_modules/three/examples/jsm/libs/draco/gltf/draco_{decoder.wasm,wasm_wrapper.js} public/decoders/draco/`.
 - [imagemagick](https://imagemagick.org/index.php)
   - Used to convert between image formats and do quick image edits.
