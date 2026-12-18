@@ -1,8 +1,8 @@
 ---
 title: "🎨 Jelly VSCode Theme Plugin"
 publishDate: 2024-03-05 23:01:00
-img: assets/jelly-banner.webp
-img_preview: assets/jelly.webp
+img: ../../assets/work/jelly-banner.webp
+img_preview: ../../assets/work/jelly.webp
 img_alt: Purple jelly fish logo of the plugin.
 description: |
   I developed and designed VSCode plugin.
