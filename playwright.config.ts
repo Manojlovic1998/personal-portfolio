@@ -13,6 +13,17 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:4321",
     trace: "off",
+    // Headless browsers render WebGL in software; the site normally shows
+    // posters then (src/three/core/gpu.ts), but the tests exercise the 3D.
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: "http://localhost:4321",
+          localStorage: [{ name: "allow-software-webgl", value: "1" }],
+        },
+      ],
+    },
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
