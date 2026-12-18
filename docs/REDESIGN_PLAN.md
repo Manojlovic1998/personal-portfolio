@@ -2,7 +2,7 @@
 
 Integration branch: `v2` (release candidate for GitHub Pages; `main` stays the live site until launch)
 Base framework: **Astro** (kept)
-Status: **Phases 1–2 done** (stack upgrade; shared 3D engine). **Phase 3 in progress**: design system, GSAP motion, new shell and home page merged; About, Work, case studies and 404 next. **Phase 4 started**: avatar clips and reactions in review.
+Status: **Phases 1–3 done** (stack upgrade; shared 3D engine; design system and every page restyled). **Phase 4 in progress**: avatar clips and reactions are in; scroll choreography, theme lighting and the project-model interactions are next.
 
 ### Branching
 
