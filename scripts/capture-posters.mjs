@@ -3,6 +3,7 @@
 //
 //   npm run posters                                   # starts its own dev server
 //   npm run posters -- --url http://localhost:4321    # or reuse a running one
+//   npm run posters -- --only agentdock               # just some scenes
 //
 // Opens each page with reduced motion (so models
 // sit still at their starting pose) and asks the stage to render the view
@@ -22,7 +23,16 @@ const SCENES = [
     page: "/work/nebulr/northwhistle/",
     displayHeight: 368,
   },
+  { name: "agentdock", page: "/work/agentdock/", displayHeight: 368 },
+  {
+    name: "themeforge",
+    page: "/work/themeforge-headless-ui/",
+    displayHeight: 368,
+  },
 ];
+// `--only agentdock,themeforge` captures just those scenes.
+const onlyFlag = process.argv.indexOf("--only");
+const ONLY = onlyFlag > -1 ? process.argv[onlyFlag + 1].split(",") : undefined;
 const urlFlag = process.argv.indexOf("--url");
 const EXISTING_SERVER = urlFlag > -1 ? process.argv[urlFlag + 1] : undefined;
 const PORT = 4399;
@@ -59,7 +69,13 @@ try {
     viewport: { width: 1440, height: 900 },
     reducedMotion: "reduce",
   });
-  for (const { name, page: path, displayHeight } of SCENES) {
+  // SwiftShader is a software renderer, which the site skips by default.
+  await context.addInitScript(() =>
+    localStorage.setItem("allow-software-webgl", "1"),
+  );
+  for (const { name, page: path, displayHeight } of SCENES.filter(
+    ({ name }) => !ONLY || ONLY.includes(name),
+  )) {
     const page = await context.newPage();
     page.on("pageerror", (error) =>
       console.error("page error:", error.message),

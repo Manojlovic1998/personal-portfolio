@@ -1,7 +1,9 @@
 import gsap from "gsap";
 import {
+  Box3,
   Group,
   MathUtils,
+  type Object3D,
   Mesh,
   MeshStandardMaterial,
   Quaternion,
@@ -19,11 +21,14 @@ import { addLights, onBreakpoint, setTouchScroll } from "./shared";
  * What a click (or Enter/Space) on the model does:
  * - `explode`: the model's parts fly apart and snap back together.
  * - `spin`: a full turn with a little hop; a screen named "Screen" lights up.
+ * - `layers`: parts tagged with `userData.layer` lift off in steps, then
+ *   settle back while the model turns once.
  */
-export type ProductAction = "explode" | "spin";
+export type ProductAction = "explode" | "spin" | "layers";
 
 export interface ProductOptions {
-  model: string;
+  /** A model in public/models/, or a function that builds one. */
+  model: string | ((ctx: SceneContext) => Object3D);
   scale: number;
   position?: [number, number, number];
   camera: [number, number, number];
@@ -59,8 +64,10 @@ export const createProductScene = async (
   camera.updateMatrixWorld();
   addLights(ctx, options.lights);
 
-  const gltf = await loadGLTF(modelUrl(options.model));
-  const model = gltf.scene.children[0];
+  const model =
+    typeof options.model === "string"
+      ? (await loadGLTF(modelUrl(options.model))).scene.children[0]
+      : options.model(ctx);
   model.scale.setScalar(options.scale);
   if (options.position) model.position.set(...options.position);
 
@@ -137,6 +144,46 @@ export const createProductScene = async (
           },
           0.3,
         );
+      return true;
+    };
+    ctx.onDispose(() => timeline?.kill());
+  } else if (options.action === "layers") {
+    // Lift distance per layer, in the model's own units.
+    const box = new Box3().setFromObject(model);
+    const lift = box.getSize(new Vector3()).x / model.scale.x / 7;
+    const layers: Object3D[] = [];
+    model.traverse((object) => {
+      if (object.userData.layer) layers.push(object);
+    });
+    let timeline: gsap.core.Timeline | undefined;
+    runAction = () => {
+      if (timeline?.isActive()) return false;
+      flourish.rotation.y = 0;
+      timeline = gsap
+        .timeline()
+        .to(
+          flourish.rotation,
+          { y: Math.PI * 2, duration: 1.6, ease: "power3.inOut" },
+          0,
+        );
+      for (const layer of layers) {
+        const rest = layer.position.z;
+        timeline
+          .to(
+            layer.position,
+            {
+              z: rest + layer.userData.layer * lift,
+              duration: 0.45,
+              ease: "power3.out",
+            },
+            0,
+          )
+          .to(
+            layer.position,
+            { z: rest, duration: 0.7, ease: "back.inOut(2)" },
+            1.1,
+          );
+      }
       return true;
     };
     ctx.onDispose(() => timeline?.kill());

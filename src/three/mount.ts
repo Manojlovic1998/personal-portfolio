@@ -29,6 +29,30 @@ const scenes: Record<string, () => Promise<SceneFactory>> = {
           action: "spin",
         }),
     ),
+  agentdock: () =>
+    Promise.all([import("./scenes/product"), import("./scenes/logos")]).then(
+      ([product, logos]) =>
+        (ctx) =>
+          product.createProductScene(ctx, {
+            model: logos.agentDockLogo,
+            scale: 0.085,
+            camera: [0, 0.4, 4],
+            lights: { ambient: 0.35, main: 1.4 },
+            action: "layers",
+          }),
+    ),
+  themeforge: () =>
+    Promise.all([import("./scenes/product"), import("./scenes/logos")]).then(
+      ([product, logos]) =>
+        (ctx) =>
+          product.createProductScene(ctx, {
+            model: logos.themeForgeLogo,
+            scale: 0.013,
+            camera: [0, 0.4, 4],
+            lights: { ambient: 0.35, main: 1.4 },
+            action: "layers",
+          }),
+    ),
 };
 
 let stage: Stage | null | undefined;
