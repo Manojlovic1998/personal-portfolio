@@ -13,6 +13,19 @@ const cvUrl = `${base}assets/pdf/Nemanja Manojlovic CV.pdf`;
 
 const experience = [
   {
+    role: "Software Engineer",
+    org: "HORISEN",
+    place: "On-site",
+    period: "Present",
+    points: [
+      "Developing high-quality applications with Angular, TypeScript, RxJS and Kendo UI for HORISEN's SMS, MNP and SS7 platforms.",
+      "Creating modular, reusable and responsive UI components tailored to product needs.",
+      "Optimising rendering performance and ensuring a smooth user experience across devices.",
+      "Collaborating with back-end engineers, QA and product managers in an Agile environment.",
+      "Applying best practices in version control, testing and front-end architecture to keep the code maintainable.",
+    ],
+  },
+  {
     role: "Full-Stack Software Engineer",
     org: "Nebulr Group",
     place: "Stockholm, Sweden",
@@ -48,6 +61,46 @@ const experience = [
 ];
 
 const projects = [
+  {
+    name: "AgentDock",
+    org: "Open source",
+    href: `${base}work/agentdock/`,
+    points: [
+      "A visual configuration editor for Claude Code agents, skills, commands, rules and MCP servers.",
+      "Built solo with Electron, Node.js and TypeScript; released under the Apache-2.0 license.",
+    ],
+  },
+  {
+    name: "ThemeForge Headless UI",
+    org: "In private testing",
+    href: `${base}work/themeforge-headless-ui/`,
+    points: [
+      "An unstyled Angular component library with 24 components that meet WCAG 2.2 AA out of the box.",
+      "Themes built on design tokens, with axe-core, coverage and bundle-size checks on every change.",
+    ],
+  },
+  {
+    name: "HORISEN SMS Platform",
+    org: "HORISEN",
+    href: "https://www.horisen.com/sms-platform",
+    points: [
+      "Front-end development of HORISEN's enterprise SMS platform for telecom operators.",
+    ],
+  },
+  {
+    name: "HORISEN MNP Platform",
+    org: "HORISEN",
+    href: "https://www.horisen.com/mnp-platform/",
+    points: [
+      "Front-end development of HORISEN's mobile number portability (MNP) platform.",
+    ],
+  },
+  {
+    name: "HORISEN SS7 Platform",
+    org: "HORISEN",
+    href: "https://www.horisen.com/ss7-platform/",
+    points: ["Front-end development of HORISEN's SS7 platform."],
+  },
   {
     name: "Nblocks",
     org: "Nebulr",
@@ -139,6 +192,9 @@ const skills: [string, string[]][] = [
       "React",
       "Vue",
       "Angular",
+      "RxJS",
+      "Kendo UI",
+      "Electron",
       "Astro",
       "Tailwind",
       "Bootstrap",
