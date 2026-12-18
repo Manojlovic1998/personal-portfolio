@@ -82,6 +82,11 @@ const personJsonLd = {
   url: new URL(base, site).href,
   image: new URL(`${base}assets/portrait.webp`, site).href,
   jobTitle: "Software Engineer",
+  worksFor: {
+    "@type": "Organization",
+    name: "HORISEN",
+    url: "https://www.horisen.com/",
+  },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Stockholm",
@@ -112,7 +117,7 @@ const personJsonLd = {
         id="work-title"
         eyebrow="Selected work"
         title="Things I have built"
-        description="Take a look at some of my featured work for clients from the past few years."
+        description="A selection of my work from the past few years: products for clients and employers, and projects of my own."
       >
         <ButtonLink href={`${base}work/`} variant="secondary" data-reveal>
           View all work

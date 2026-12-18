@@ -11,12 +11,12 @@ export const PAGES = {
   index: {
     title: "Nemanja Manojlovic | Software Engineer in Stockholm",
     description:
-      "Nemanja Manojlovic is a software engineer based in Stockholm, Sweden, with a strong background in full stack development and cloud infrastructure.",
+      "Nemanja Manojlovic is a software engineer in Stockholm, Sweden, building enterprise messaging platforms at HORISEN with Angular and TypeScript, plus open-source developer tools and accessible UI libraries.",
     card: {
       eyebrow: "Software engineer · Stockholm",
       title: "Hello, my name is Nemanja Manojlovic",
       description:
-        "Full stack development and cloud infrastructure. Selected work, writing and more.",
+        "Software engineer at HORISEN, building with Angular and TypeScript. Selected work, writing and more.",
     },
   },
   work: {
