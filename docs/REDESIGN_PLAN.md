@@ -282,14 +282,14 @@ Still needed from you before launch:
 
 - [x] HORISEN start date: September 2024.
 - [x] The months for AgentDock and ThemeForge: October 2026.
-- [ ] About page content: background, skills, hobbies and tone.
-- [ ] Choose how to preview (section 9). The CI build artifact already works as option 2.
-- [ ] In the repository's Pages settings, confirm the custom domain is set. `.public/CNAME` can then be deleted.
+- [x] About page content: background, skills, hobbies and tone.
+- [x] Choose how to preview (section 9). The CI build artifact already works as option 2.
+- [x] In the repository's Pages settings, confirm the custom domain is set. `.public/CNAME` has been deleted.
 
 Launch steps:
 
-- [ ] Tag the current `main` as `v1` (I can push the tag once you say so).
-- [ ] Merge `v2` into `main`; the Pages workflow publishes it.
+- [x] Tag the current `main` as `v1`.
+- [x] Merge `v2` into `main`; the Pages workflow publishes it.
 - [ ] Check the live site, its share images, `sitemap-index.xml` and `rss.xml`.
 - [ ] Delete merged `feature/*` branches.
 
@@ -309,7 +309,7 @@ Saved for later (privacy):
   3. Deploy previews to a second repo (e.g. `portfolio-preview`) Pages site under `username.github.io/portfolio-preview` (then `base` is set for that build only).
      My recommendation: **3** for real-device testing, **2** as the zero-setup default.
 - **Blog freshness:** add a scheduled run (e.g. daily `cron`) so new Hashnode posts appear without a push.
-- Move `.public/CNAME`: with Actions-based Pages deploys the custom domain lives in repo settings, so the file isn't needed. I'll confirm the setting and delete the stray folder.
+- `.public/CNAME` removed: with Actions-based Pages deploys the custom domain lives in repo settings, so the file isn't needed.
 
 ---
 
