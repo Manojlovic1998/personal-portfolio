@@ -280,8 +280,8 @@ Content collections move to the Astro 5+ **Content Layer API** (`src/content.con
 
 Still needed from you before launch:
 
-- [ ] HORISEN start date (the About page shows "Present" with no start).
-- [ ] The months for AgentDock and ThemeForge (both are placeholders set to January 2026).
+- [x] HORISEN start date: September 2024.
+- [x] The months for AgentDock and ThemeForge: October 2026.
 - [ ] About page content: background, skills, hobbies and tone.
 - [ ] Choose how to preview (section 9). The CI build artifact already works as option 2.
 - [ ] In the repository's Pages settings, confirm the custom domain is set. `.public/CNAME` can then be deleted.
