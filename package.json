@@ -16,7 +16,7 @@
   "dependencies": {
     "@astrojs/check": "^0.2.0",
     "@astrojs/mdx": "^1.1.0",
-    "@astrojs/tailwind": "^5.0.0",
+    "@astrojs/tailwind": "^6.0.2",
     "astro": "^3.0.10",
     "clsx": "^2.0.0",
     "moment": "^2.29.4",
